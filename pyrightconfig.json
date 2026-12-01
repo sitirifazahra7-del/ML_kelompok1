@@ -1,0 +1,13 @@
+{
+  "venvPath": "C:\\Users\\GALANG\\AppData\\Local\\Python",
+  "venv": "pythoncore-3.14-64",
+  "pythonVersion": "3.14",
+  "extraPaths": [
+    "C:\\Users\\GALANG\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\site-packages"
+  ],
+  "include": [
+    "app",
+    "tests"
+  ]
+}
+

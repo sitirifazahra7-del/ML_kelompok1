@@ -1,0 +1,54 @@
+{
+  "target": "Recommended IND",
+  "features_num": [
+    "Age",
+    "Positive Feedback Count"
+  ],
+  "features_cat": [
+    "Division Name",
+    "Department Name",
+    "Class Name"
+  ],
+  "feature_text": "full_review",
+  "categories": {
+    "Division Name": [
+      "General",
+      "General Petite",
+      "Initmates"
+    ],
+    "Department Name": [
+      "Bottoms",
+      "Dresses",
+      "Intimate",
+      "Jackets",
+      "Tops",
+      "Trend"
+    ],
+    "Class Name": [
+      "Blouses",
+      "Casual bottoms",
+      "Chemises",
+      "Dresses",
+      "Fine gauge",
+      "Intimates",
+      "Jackets",
+      "Jeans",
+      "Knits",
+      "Layering",
+      "Legwear",
+      "Lounge",
+      "Outerwear",
+      "Pants",
+      "Shorts",
+      "Skirts",
+      "Sleep",
+      "Sweaters",
+      "Swim",
+      "Trend"
+    ]
+  },
+  "metrics": {
+    "accuracy": 0.8899,
+    "roc_auc": 0.9435
+  }
+}

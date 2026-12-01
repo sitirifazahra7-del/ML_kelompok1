@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UlasMode — Prediksi Rekomendasi Produk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- HALAMAN 0: LANDING / HALAMAN UTAMA -->
+  <div id="landingScreen" class="landing-screen" hidden>
+    <header class="landing-nav">
+      <div class="landing-nav-inner">
+        <div class="landing-brand">
+          <span class="landing-brand-dot"></span>
+          <span>UlasMode</span>
+        </div>
+        <div class="landing-nav-actions">
+          <button type="button" class="btn-ghost" id="landingLoginBtn">Masuk</button>
+          <button type="button" class="btn-primary" id="landingRegisterBtn">Daftar Akun</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <section class="landing-hero">
+        <div class="landing-hero-copy">
+          <h1>Prediksi Rekomendasi Busana Wanita dari Ulasan Pelanggan</h1>
+          <p class="landing-lead">
+            Analisis otomatis apakah sebuah produk pakaian akan direkomendasikan pelanggan berdasarkan teks ulasan, kategori busana, dan profil pembeli—lengkap dengan sorotan kata kunci yang memengaruhi keputusan model.
+          </p>
+          <div class="landing-cta-row">
+            <button type="button" class="btn-primary btn-lg" id="landingStartBtn">Mulai Prediksi Sekarang</button>
+          </div>
+          <div class="landing-stats">
+            <div class="landing-stat">
+              <strong>88.99%</strong>
+              <span>Akurasi Model</span>
+            </div>
+            <div class="landing-stat">
+              <strong>0.9435</strong>
+              <span>Skor ROC-AUC</span>
+            </div>
+            <div class="landing-stat">
+              <strong>19.662</strong>
+              <span>Data Ulasan Bersih</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="landing-preview">
+          <div class="preview-card">
+            <div class="preview-card-head">
+              <span class="preview-pill">Contoh Hasil Analisis</span>
+              <span class="preview-cat">Dresses • Ukuran Reguler</span>
+            </div>
+            <p class="preview-quote">
+              “Bahannya <mark class="hl-pos">lembut</mark>, <mark class="hl-pos">nyaman dipakai</mark> seharian, dan ukurannya <mark class="hl-pos">pas di badan</mark>.”
+            </p>
+            <div class="preview-verdict">
+              <div>
+                <span class="preview-verdict-label">Prediksi Model</span>
+                <strong class="preview-verdict-status">Direkomendasikan</strong>
+              </div>
+              <div class="preview-prob">94.2%</div>
+            </div>
+            <div class="preview-bar">
+              <div class="preview-bar-fill" style="width: 94.2%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="landing-features">
+        <article class="landing-feature-card">
+          <div class="feature-icon">01</div>
+          <h3>Prediksi Multi-Fitur</h3>
+          <p>Menggabungkan teks ulasan (TF-IDF), kategori pakaian (One-Hot Encoding), serta usia dan feedback pelanggan.</p>
+        </article>
+        <article class="landing-feature-card">
+          <div class="feature-icon">02</div>
+          <h3>Sorotan Kata Kunci</h3>
+          <p>Menampilkan kata-kata positif dan negatif dari ulasan Anda (mendukung Bahasa Indonesia &amp; Inggris) yang paling berpengaruh.</p>
+        </article>
+        <article class="landing-feature-card">
+          <div class="feature-icon">03</div>
+          <h3>Riwayat &amp; Evaluasi</h3>
+          <p>Simpan riwayat prediksi ke akun Anda dan lihat Confusion Matrix serta sampel dataset asli secara langsung.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <span>UlasMode — Sistem Prediksi Rekomendasi Busana Wanita</span>
+    </footer>
+  </div>
+
+  <!-- HALAMAN 1: LOGIN -->
+  <div id="authScreen" class="auth-screen" hidden>
+    <div class="auth-card">
+      <button type="button" class="btn-link auth-back-btn" id="authBackBtn">Kembali ke Halaman Utama</button>
+      <div class="auth-logo">UlasMode</div>
+      <p class="auth-subtitle">Sistem prediksi rekomendasi ulasan busana wanita</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab is-active" id="authTabLogin">Masuk</button>
+        <button type="button" class="auth-tab" id="authTabRegister">Daftar Akun</button>
+      </div>
+
+      <div class="msg-box info" id="authInfo" hidden></div>
+      <div class="msg-box error" id="authError" hidden></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" type="text" autocomplete="username" placeholder="Masukkan username" required />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required />
+        </div>
+        <button type="submit" class="btn-primary btn-block" id="loginSubmitBtn">Masuk</button>
+      </form>
+
+      <form id="registerForm" hidden novalidate>
+        <div class="field">
+          <label for="regFullName">Nama Lengkap</label>
+          <input id="regFullName" type="text" placeholder="Contoh: Galang Pratama" required />
+        </div>
+        <div class="field">
+          <label for="regUsername">Username</label>
+          <input id="regUsername" type="text" placeholder="Minimal 3 karakter" required />
+        </div>
+        <div class="field">
+          <label for="regPassword">Password</label>
+          <input id="regPassword" type="password" placeholder="Minimal 6 karakter" required />
+        </div>
+        <button type="submit" class="btn-primary btn-block" id="registerSubmitBtn">Buat Akun</button>
+      </form>
+
+      <div class="auth-demo">
+        <span>Akun uji coba:</span>
+        <button type="button" class="btn-link demo-fill-btn" data-user="admin" data-pass="admin123">
+          Masuk sebagai Admin (admin / admin123)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APLIKASI UTAMA -->
+  <div id="appShell" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">UlasMode</div>
+        <div class="sidebar-tag">Rekomendasi Busana</div>
+      </div>
+
+      <nav class="side-nav" aria-label="Navigasi">
+        <button type="button" class="side-link is-active" data-page="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="side-link" data-page="predict">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Cek Prediksi</span>
+        </button>
+        <button type="button" class="side-link" data-page="history">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <span>Riwayat</span>
+          <span class="nav-count" id="navHistoryCount">0</span>
+        </button>
+        <button type="button" class="side-link" data-page="data">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>Data &amp; Evaluasi</span>
+        </button>
+        <button type="button" class="side-link" data-page="about">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>Tentang Model</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <strong id="sidebarUserName">Pengguna</strong>
+          <span id="sidebarUserHandle">@user</span>
+        </div>
+        <button type="button" class="btn-logout" id="logoutBtn">Keluar</button>
+      </div>
+    </aside>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+    <main class="main-area">
+      <div class="mobile-topbar">
+        <button type="button" class="btn-menu-toggle" id="mobileMenuBtn" aria-label="Buka Menu">☰</button>
+        <span class="mobile-brand">UlasMode</span>
+      </div>
+      <!-- HALAMAN: DASHBOARD -->
+      <section class="page-section" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p id="welcomeText">Ringkasan performa model dan aktivitas prediksi Anda.</p>
+          </div>
+          <button type="button" class="btn-primary" id="goPredictBtn">Mulai Cek Prediksi</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Akurasi Model</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="5"/></svg>
+              </span>
+            </div>
+            <strong class="kpi-value" id="dashAcc">—</strong>
+            <span class="kpi-sub">Pengujian 3.933 data uji</span>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Skor ROC-AUC</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+              </span>
+            </div>
+            <strong class="kpi-value" id="dashAuc">—</strong>
+            <span class="kpi-sub">Kualitas pemisahan kelas</span>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Total Data Dataset</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+              </span>
+            </div>
+            <strong class="kpi-value" id="dashRows">—</strong>
+            <span class="kpi-sub">Ulasan bersih (0 kosong)</span>
+          </div>
+          <div class="card kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Riwayat Prediksi Anda</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+              </span>
+            </div>
+            <strong class="kpi-value" id="dashHistoryCount">0</strong>
+            <span class="kpi-sub">Tersimpan di akun ini</span>
+          </div>
+        </div>
+
+        <div class="eval-two">
+          <div class="card">
+            <div class="card-top">
+              <h2>Riwayat Prediksi Terbaru</h2>
+              <button type="button" class="btn-link" id="goHistoryBtn">Lihat Semua</button>
+            </div>
+            <div id="dashRecentEmpty" class="empty-note">
+              Belum ada prediksi yang disimpan. Klik <strong>Mulai Cek Prediksi</strong> untuk mencoba.
+            </div>
+            <div class="table-wrap" id="dashRecentWrap" hidden>
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Kategori</th>
+                    <th>Ulasan</th>
+                    <th>Hasil</th>
+                    <th>Keyakinan</th>
+                  </tr>
+                </thead>
+                <tbody id="dashRecentBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <h2>Proporsi Prediksi Anda</h2>
+            </div>
+            <div id="dashChartEmpty" class="empty-note">
+              Grafik akan muncul setelah Anda memiliki minimal 1 riwayat prediksi.
+            </div>
+            <div class="chart-box chart-box-sm" id="dashChartWrap" hidden>
+              <canvas id="dashHistoryChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card batch-card">
+          <div class="card-top">
+            <div>
+              <h2>Prediksi Massal (Upload CSV)</h2>
+              <p class="batch-sub">Unggah file CSV berisi banyak ulasan sekaligus untuk diprediksi secara otomatis.</p>
+            </div>
+            <button type="button" class="btn-chip" id="batchTemplateBtn">Unduh Template CSV</button>
+          </div>
+          <div class="batch-controls">
+            <input type="file" id="batchCsvInput" accept=".csv" />
+            <button type="button" class="btn-primary" id="batchRunBtn">Proses CSV</button>
+          </div>
+          <div id="batchSummary" class="batch-summary" hidden>
+            <div class="batch-stats">
+              <span>Total Diproses: <strong id="batchTotalCount">0</strong></span>
+              <span>Direkomendasikan: <strong id="batchPosCount">0</strong></span>
+              <span>Tidak Direkomendasikan: <strong id="batchNegCount">0</strong></span>
+            </div>
+            <button type="button" class="btn-secondary" id="batchDownloadBtn">Unduh Hasil CSV</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- HALAMAN: CEK PREDIKSI -->
+      <section class="page-section" id="page-predict" hidden>
+        <div class="page-header">
+          <div>
+            <h1>Cek Prediksi Ulasan</h1>
+            <p>Isi detail produk dan ulasan pelanggan untuk memprediksi apakah produk direkomendasikan.</p>
+          </div>
+        </div>
+
+        <div class="predict-grid">
+          <!-- KIRI: FORM INPUT + VALIDASI -->
+          <form id="predictForm" class="card" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="departmentSelect">Kategori Pakaian</label>
+                <select id="departmentSelect"></select>
+              </div>
+              <div class="field">
+                <label for="classSelect">Jenis Pakaian</label>
+                <select id="classSelect"></select>
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="field">
+                <label for="divisionSelect">Ukuran</label>
+                <select id="divisionSelect"></select>
+              </div>
+              <div class="field">
+                <label for="ageInput">Usia Pembeli (15–100)</label>
+                <input id="ageInput" type="number" min="15" max="100" value="28" required />
+                <span class="field-err" id="errAge" hidden></span>
+              </div>
+              <div class="field">
+                <label for="feedbackInput">Vote Helpful (0–500)</label>
+                <input id="feedbackInput" type="number" min="0" max="500" value="2" required />
+                <span class="field-err" id="errFeedback" hidden></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="titleInput">Judul Ulasan <span class="opt">(opsional)</span></label>
+              <input id="titleInput" type="text" maxlength="200" placeholder="Contoh: Bahan adem dan nyaman dipakai" />
+            </div>
+
+            <div class="field">
+              <div class="label-split">
+                <label for="reviewInput">Isi Ulasan Produk</label>
+                <span class="muted-counter" id="reviewCounter">0 kata</span>
+              </div>
+              <textarea
+                id="reviewInput"
+                rows="5"
+                maxlength="4000"
+                placeholder="Tulis ulasan pelanggan (Bahasa Indonesia atau Inggris)..."
+              ></textarea>
+              <span class="field-err" id="errReview" hidden></span>
+            </div>
+
+            <div class="msg-box error" id="formError" hidden></div>
+
+            <button type="submit" class="btn-primary btn-block" id="predictBtn">
+              <span class="btn-label">Prediksi Sekarang</span>
+            </button>
+          </form>
+
+          <!-- KANAN: HASIL PREDIKSI -->
+          <div class="card result-card">
+            <div id="resultEmpty" class="result-placeholder">
+              <h3>Hasil akan muncul di sini</h3>
+              <p>Lengkapi form di sebelah kiri lalu tekan <strong>Prediksi Sekarang</strong>.</p>
+              <ol class="simple-steps">
+                <li>Sistem memvalidasi kelengkapan input</li>
+                <li>Model memproses teks ulasan &amp; profil produk</li>
+                <li>Hasil &amp; persentase keyakinan tersimpan ke Riwayat</li>
+              </ol>
+            </div>
+
+            <div id="resultBody" hidden>
+              <div class="gt-tag" id="groundTruthBanner" hidden></div>
+
+              <div class="verdict-box" id="verdictBox">
+                <div class="verdict-label">Hasil Prediksi</div>
+                <div class="verdict-main">
+                  <span class="verdict-status" id="verdictStatus">—</span>
+                  <span class="verdict-pct" id="verdictPct">0%</span>
+                </div>
+                <p class="verdict-text" id="verdictSentence">—</p>
+                <div class="bar-bg">
+                  <div class="bar-fill" id="probBarFill"></div>
+                </div>
+                <div class="bar-legend">
+                  <span>Tidak: <strong id="prob0Val">0%</strong></span>
+                  <span>Direkomendasikan: <strong id="prob1Val">0%</strong></span>
+                </div>
+              </div>
+
+              <div class="msg-box warn" id="oovBanner" hidden>
+                Kata-kata pada ulasan belum dikenali kamus model. Gunakan kata yang lebih jelas tentang bahan, ukuran, atau kenyamanan.
+              </div>
+
+              <div class="review-hl-wrap">
+                <div class="hl-title">
+                  <span>Kata yang memengaruhi hasil</span>
+                  <span class="hl-keys">
+                    <i class="dot pos"></i> Positif
+                    <i class="dot neg"></i> Keluhan
+                  </span>
+                </div>
+                <div class="review-hl-box" id="highlightedReview"></div>
+              </div>
+
+              <div class="contrib-box" id="featureContribBox" hidden>
+                <div class="contrib-title">Kontribusi Kelompok Fitur (Log-Odds)</div>
+                <div class="contrib-grid" id="featureContribGrid"></div>
+              </div>
+
+              <div class="style-advice-box" id="styleAdviceBox" hidden>
+                <div class="style-advice-head">
+                  <strong id="styleAdviceTitle">Rekomendasi Warna &amp; Style</strong>
+                </div>
+                <div class="swatch-row" id="styleSwatchRow"></div>
+                <p class="style-advice-text" id="styleAdviceText"></p>
+              </div>
+
+              <div class="saved-confirm" id="savedConfirm" hidden>
+                <span>✓ Tersimpan otomatis ke Riwayat</span>
+                <button type="button" class="btn-link" id="openHistoryFromResult">Lihat Riwayat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card batch-card">
+          <div class="card-top">
+            <div>
+              <h2>Prediksi Massal (Upload CSV)</h2>
+              <p class="batch-sub">Unggah file CSV berisi banyak ulasan sekaligus untuk diprediksi secara otomatis.</p>
+            </div>
+            <button type="button" class="btn-chip" id="batchTemplateBtn">Unduh Template CSV</button>
+          </div>
+          <div class="batch-controls">
+            <input type="file" id="batchCsvInput" accept=".csv" />
+            <button type="button" class="btn-primary" id="batchRunBtn">Proses CSV</button>
+          </div>
+          <div id="batchSummary" class="batch-summary" hidden>
+            <div class="batch-stats">
+              <span>Total Diproses: <strong id="batchTotalCount">0</strong></span>
+              <span>Direkomendasikan: <strong id="batchPosCount">0</strong></span>
+              <span>Tidak Direkomendasikan: <strong id="batchNegCount">0</strong></span>
+            </div>
+            <button type="button" class="btn-secondary" id="batchDownloadBtn">Unduh Hasil CSV</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- HALAMAN: RIWAYAT -->
+      <section class="page-section" id="page-history" hidden>
+        <div class="page-header">
+          <div>
+            <h1>Riwayat Prediksi</h1>
+            <p>Daftar seluruh hasil prediksi yang tersimpan pada akun Anda.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn-secondary" id="exportHistoryCsvBtn" hidden>Unduh CSV</button>
+            <button type="button" class="btn-outline-danger" id="clearHistoryBtn" hidden>Hapus Semua</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar" id="historyFilterBar">
+            <input id="historySearchInput" type="search" placeholder="Cari kata kunci ulasan atau kategori..." />
+            <select id="historyStatusFilter">
+              <option value="">Semua Status</option>
+              <option value="1">Direkomendasikan</option>
+              <option value="0">Tidak Direkomendasikan</option>
+            </select>
+          </div>
+          <div id="historyEmpty" class="empty-note">
+            Belum ada riwayat prediksi. Silakan lakukan prediksi pada menu <strong>Cek Prediksi</strong>.
+          </div>
+          <div class="table-wrap" id="historyTableWrap" hidden>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Kategori</th>
+                  <th>Ulasan</th>
+                  <th>Usia / Vote</th>
+                  <th>Status</th>
+                  <th>Keyakinan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- HALAMAN: DATA & EVALUASI -->
+      <section class="page-section" id="page-data" hidden>
+        <div class="page-header">
+          <div>
+            <h1>Data &amp; Evaluasi Model</h1>
+            <p>Ringkasan pengujian model pada 3.933 data uji serta penelusuran dataset asli (19.662 baris).</p>
+          </div>
+          <button type="button" class="btn-secondary" id="printEvalBtn">Cetak / Simpan PDF</button>
+        </div>
+
+        <div class="eval-two">
+          <div class="card">
+            <h2 class="sub-h">Confusion Matrix (Data Uji)</h2>
+            <div id="confusionMatrixBox"></div>
+          </div>
+          <div class="card">
+            <h2 class="sub-h">Rasio Rekomendasi per Kategori</h2>
+            <div id="deptBreakdownBox"></div>
+          </div>
+        </div>
+
+        <div class="eval-two">
+          <div class="card">
+            <h2 class="sub-h">Proporsi Direkomendasikan vs Tidak</h2>
+            <div class="chart-box chart-box-sm">
+              <canvas id="classRatioChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <h2 class="sub-h">Top Kata Positif vs Negatif Model</h2>
+            <div class="chart-box">
+              <canvas id="topFeaturesChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="sub-h">Segmentasi Usia Pelanggan</h2>
+          <div id="ageBreakdownBox"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h2>Telusuri Ulasan Asli Dataset</h2>
+            <span class="muted-counter" id="datasetCountInfo">Memuat…</span>
+          </div>
+          <div class="filter-bar">
+            <select id="filterDepartment"><option value="">Semua Kategori</option></select>
+            <select id="filterLabel">
+              <option value="">Semua Label</option>
+              <option value="1">Direkomendasikan</option>
+              <option value="0">Tidak Direkomendasikan</option>
+            </select>
+            <input id="filterSearch" type="search" placeholder="Cari kata bahasa Inggris (mis. dress, soft, small)..." />
+          </div>
+          <div class="sample-list" id="sampleGrid"></div>
+          <div class="pager-row">
+            <button type="button" class="btn-chip" id="prevPageBtn" disabled>Sebelumnya</button>
+            <span class="muted-counter" id="pageIndicator">Hal 1</span>
+            <button type="button" class="btn-chip" id="nextPageBtn">Berikutnya</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- HALAMAN: TENTANG MODEL -->
+      <section class="page-section" id="page-about" hidden>
+        <div class="page-header">
+          <div>
+            <h1>Tentang Model &amp; Arsitektur</h1>
+            <p>Ringkasan pipeline Machine Learning, fitur yang digunakan, dan metrik evaluasi model UlasMode.</p>
+          </div>
+        </div>
+
+        <div class="eval-two">
+          <div class="card">
+            <h2 class="sub-h">Alur Pipeline (`ColumnTransformer`)</h2>
+            <ol class="simple-steps">
+              <li><strong>Fitur Numerik</strong> (<code>Age</code>, <code>Positive Feedback Count</code>): <code>SimpleImputer(median)</code> → <code>StandardScaler</code></li>
+              <li><strong>Fitur Kategorikal</strong> (<code>Division</code>, <code>Department</code>, <code>Class</code>): <code>SimpleImputer(Unknown)</code> → <code>OneHotEncoder</code></li>
+              <li><strong>Fitur Teks</strong> (<code>full_review</code>): <code>TfidfVectorizer(max_features=5000, ngram_range=(1,2))</code></li>
+              <li><strong>Classifier</strong>: <code>LogisticRegression(C=1.5, class_weight='balanced')</code></li>
+            </ol>
+          </div>
+          <div class="card">
+            <h2 class="sub-h">Target &amp; Pencegahan Data Leakage</h2>
+            <p class="about-p">Model memprediksi kolom <code>Recommended IND</code> (<strong>1</strong> = Direkomendasikan, <strong>0</strong> = Tidak Direkomendasikan) pada 19.662 ulasan bersih.</p>
+            <p class="about-p">Kolom <code>Rating</code> dan <code>Clothing ID</code> dikecualikan dari fitur latih agar tidak terjadi kebocoran data (<em>data leakage</em>).</p>
+            <div class="about-metrics">
+              <span>Akurasi Uji: <strong>88.99%</strong></span>
+              <span>ROC-AUC: <strong>0.9435</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
