@@ -95,11 +95,13 @@ def init_db() -> None:
             """
         )
 
-        # Seed default accounts if not present
+        # Seed default accounts if not present (override passwords via env vars)
+        admin_pw = os.environ.get("ULASMODE_ADMIN_PASSWORD", "admin123")
+        user_pw = os.environ.get("ULASMODE_USER_PASSWORD", "uasml2026")
         now_iso = datetime.now(timezone.utc).isoformat()
         defaults = [
-            ("admin", "Administrator Kelompok 1", "admin", "admin123"),
-            ("mahasiswa", "Penguji UAS ML", "user", "uasml2026"),
+            ("admin", "Administrator Kelompok 1", "admin", admin_pw),
+            ("mahasiswa", "Penguji UAS ML", "user", user_pw),
         ]
         for username, full_name, role, raw_pw in defaults:
             existing = conn.execute(

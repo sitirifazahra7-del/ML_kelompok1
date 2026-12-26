@@ -44,18 +44,23 @@ def test_unauthenticated_endpoints_blocked():
 
 def test_full_7_step_flow_login_predict_history_logout():
     with TestClient(app) as client:
-        # 1. Login gagal lalu login berhasil
-        bad = client.post("/api/auth/login", json={"username": "admin", "password": "wrong"})
+        # 1. Login gagal lalu login berhasil sebagai user (mahasiswa)
+        bad = client.post("/api/auth/login", json={"username": "mahasiswa", "password": "wrong"})
         assert bad.status_code == 401
 
-        user = login_client(client)
-        assert user["username"] == "admin"
+        user = login_client(client, "mahasiswa", "uasml2026")
+        assert user["username"] == "mahasiswa"
+        assert user["role"] == "user"
 
         # 2. Dashboard metadata & performa model
         meta = client.get("/api/metadata")
         assert meta.status_code == 200
         assert meta.json()["metrics"]["accuracy"] == 0.8899
         assert meta.json()["bounds"]["age"]["min"] == 18
+
+        # User tidak boleh mengakses endpoint khusus admin (403)
+        assert client.get("/api/evaluation").status_code == 403
+        assert client.get("/api/dataset/samples").status_code == 403
 
         # 3 & 4. Validasi input invalid ditolak (422)
         too_short = client.post(
@@ -156,7 +161,27 @@ def test_register_and_user_history_isolation():
 
 def test_evaluation_and_dataset_endpoints_authenticated():
     with TestClient(app) as client:
-        login_client(client)
+        admin = login_client(client)
+        assert admin["role"] == "admin"
+
+        # Admin tidak boleh mengakses fitur prediksi & riwayat (403)
+        assert (
+            client.post(
+                "/api/predict",
+                json={
+                    "age": 28,
+                    "positive_feedback_count": 0,
+                    "division_name": "General",
+                    "department_name": "Dresses",
+                    "class_name": "Dresses",
+                    "title": "",
+                    "review_text": "Love this dress!",
+                },
+            ).status_code
+            == 403
+        )
+        assert client.get("/api/history").status_code == 403
+
         ev = client.get("/api/evaluation")
         assert ev.status_code == 200
         ev_data = ev.json()

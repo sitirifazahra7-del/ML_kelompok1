@@ -66,7 +66,6 @@ app = FastAPI(
 def get_service() -> FashionMLService:
     global ml_service
     if ml_service is None:
-        db.init_db()
         ml_service = FashionMLService.load()
     return ml_service
 
@@ -74,12 +73,29 @@ def get_service() -> FashionMLService:
 def require_user(
     session_token: str | None = Cookie(default=None, alias=SESSION_COOKIE),
 ) -> dict[str, Any]:
-    db.init_db()
     user = db.get_user_by_session(session_token)
     if user is None:
         raise HTTPException(
             status_code=401,
             detail="Sesi tidak valid atau sudah berakhir. Silakan login terlebih dahulu.",
+        )
+    return user
+
+
+def require_admin(user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+    if user.get("role") != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Akses ditolak. Fitur ini hanya tersedia untuk akun admin.",
+        )
+    return user
+
+
+def require_predictor(user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+    if user.get("role") != "user":
+        raise HTTPException(
+            status_code=403,
+            detail="Akses ditolak. Akun admin tidak diperbolehkan melakukan prediksi.",
         )
     return user
 
@@ -96,7 +112,6 @@ def health() -> dict[str, Any]:
 
 @app.post("/api/auth/login")
 def login(payload: LoginRequest, response: Response) -> dict[str, Any]:
-    db.init_db()
     user = db.authenticate_user(payload.username, payload.password)
     if user is None:
         raise HTTPException(
@@ -117,7 +132,6 @@ def login(payload: LoginRequest, response: Response) -> dict[str, Any]:
 
 @app.post("/api/auth/register")
 def register(payload: RegisterRequest, response: Response) -> dict[str, Any]:
-    db.init_db()
     try:
         user = db.register_user(payload.username, payload.full_name, payload.password)
     except ValueError as exc:
@@ -157,7 +171,7 @@ def metadata(_: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
 @app.post("/api/predict")
 def predict(
     payload: PredictRequest,
-    user: dict[str, Any] = Depends(require_user),
+    user: dict[str, Any] = Depends(require_predictor),
 ) -> dict[str, Any]:
     svc = get_service()
     if not svc.is_valid_combination(
@@ -205,7 +219,7 @@ def predict(
 @app.get("/api/history")
 def get_history(
     limit: int = Query(default=20, ge=1, le=100),
-    user: dict[str, Any] = Depends(require_user),
+    user: dict[str, Any] = Depends(require_predictor),
 ) -> dict[str, Any]:
     items = db.list_prediction_history(user["id"], limit=limit)
     return {"items": items, "total": len(items)}
@@ -214,7 +228,7 @@ def get_history(
 @app.delete("/api/history/{item_id}")
 def delete_history_item(
     item_id: int,
-    user: dict[str, Any] = Depends(require_user),
+    user: dict[str, Any] = Depends(require_predictor),
 ) -> dict[str, str]:
     deleted = db.delete_prediction_history_item(user["id"], item_id)
     if not deleted:
@@ -223,13 +237,13 @@ def delete_history_item(
 
 
 @app.delete("/api/history")
-def clear_history(user: dict[str, Any] = Depends(require_user)) -> dict[str, str]:
+def clear_history(user: dict[str, Any] = Depends(require_predictor)) -> dict[str, str]:
     db.clear_prediction_history(user["id"])
     return {"status": "cleared"}
 
 
 @app.get("/api/evaluation")
-def evaluation(_: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+def evaluation(_: dict[str, Any] = Depends(require_admin)) -> dict[str, Any]:
     svc = get_service()
     assert svc.evaluation_cache is not None
     return svc.evaluation_cache
@@ -243,7 +257,7 @@ def dataset_samples(
     search: str | None = Query(default=None, max_length=120),
     limit: int = Query(default=12, ge=1, le=50),
     offset: int = Query(default=0, ge=0),
-    _: dict[str, Any] = Depends(require_user),
+    _: dict[str, Any] = Depends(require_admin),
 ) -> dict[str, Any]:
     return get_service().query_samples(
         division=division,

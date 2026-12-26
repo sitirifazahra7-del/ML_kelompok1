@@ -10,8 +10,6 @@ from typing import Any
 import joblib
 import numpy as np
 import pandas as pd
-import sklearn.compose._column_transformer as _ct
-from sklearn.impute import SimpleImputer
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
@@ -372,25 +370,6 @@ def translate_indonesian_fashion_review(
     return cleaned, len(matched_pairs) > 0, matched_pairs
 
 
-def _load_compatible_model(model_path: Path) -> Any:
-    """Load joblib pipeline safely across scikit-learn 1.6.x -> 1.9.x."""
-    if not hasattr(_ct, "_RemainderColsList"):
-        class _RemainderColsList(list):
-            pass
-
-        _ct._RemainderColsList = _RemainderColsList  # type: ignore[attr-defined]
-
-    model = joblib.load(model_path)
-    preprocessor = model.named_steps.get("preprocessor")
-    if preprocessor is not None and hasattr(preprocessor, "transformers_"):
-        for _, trans, _ in preprocessor.transformers_:
-            if hasattr(trans, "steps"):
-                for _, step in trans.steps:
-                    if isinstance(step, SimpleImputer) and not hasattr(step, "_fill_dtype"):
-                        step._fill_dtype = getattr(step, "_fit_dtype", step.statistics_.dtype)
-    return model
-
-
 @dataclass
 class FashionMLService:
     model: Any
@@ -408,7 +387,7 @@ class FashionMLService:
         if not DATASET_PATH.exists():
             raise FileNotFoundError(f"Dataset file not found: {DATASET_PATH}")
 
-        model = _load_compatible_model(MODEL_PATH)
+        model = joblib.load(MODEL_PATH)
         with METADATA_PATH.open("r", encoding="utf-8") as f:
             metadata = json.load(f)
 

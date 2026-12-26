@@ -1,17 +1,16 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UlasMode — Prediksi Rekomendasi Produk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
+
 <body>
   <!-- HALAMAN 0: LANDING / HALAMAN UTAMA -->
   <div id="landingScreen" class="landing-screen" hidden>
@@ -33,7 +32,8 @@
         <div class="landing-hero-copy">
           <h1>Prediksi Rekomendasi Busana Wanita dari Ulasan Pelanggan</h1>
           <p class="landing-lead">
-            Analisis otomatis apakah sebuah produk pakaian akan direkomendasikan pelanggan berdasarkan teks ulasan, kategori busana, dan profil pembeli—lengkap dengan sorotan kata kunci yang memengaruhi keputusan model.
+            Analisis otomatis apakah sebuah produk pakaian akan direkomendasikan pelanggan berdasarkan teks ulasan,
+            kategori busana, dan profil pembeli—lengkap dengan sorotan kata kunci yang memengaruhi keputusan model.
           </p>
           <div class="landing-cta-row">
             <button type="button" class="btn-primary btn-lg" id="landingStartBtn">Mulai Prediksi Sekarang</button>
@@ -61,7 +61,8 @@
               <span class="preview-cat">Dresses • Ukuran Reguler</span>
             </div>
             <p class="preview-quote">
-              “Bahannya <mark class="hl-pos">lembut</mark>, <mark class="hl-pos">nyaman dipakai</mark> seharian, dan ukurannya <mark class="hl-pos">pas di badan</mark>.”
+              “Bahannya <mark class="hl-pos">lembut</mark>, <mark class="hl-pos">nyaman dipakai</mark> seharian, dan
+              ukurannya <mark class="hl-pos">pas di badan</mark>.”
             </p>
             <div class="preview-verdict">
               <div>
@@ -81,17 +82,20 @@
         <article class="landing-feature-card">
           <div class="feature-icon">01</div>
           <h3>Prediksi Multi-Fitur</h3>
-          <p>Menggabungkan teks ulasan (TF-IDF), kategori pakaian (One-Hot Encoding), serta usia dan feedback pelanggan.</p>
+          <p>Menggabungkan teks ulasan (TF-IDF), kategori pakaian (One-Hot Encoding), serta usia dan feedback pelanggan.
+          </p>
         </article>
         <article class="landing-feature-card">
           <div class="feature-icon">02</div>
           <h3>Sorotan Kata Kunci</h3>
-          <p>Menampilkan kata-kata positif dan negatif dari ulasan Anda (mendukung Bahasa Indonesia &amp; Inggris) yang paling berpengaruh.</p>
+          <p>Menampilkan kata-kata positif dan negatif dari ulasan Anda (mendukung Bahasa Indonesia &amp; Inggris) yang
+            paling berpengaruh.</p>
         </article>
         <article class="landing-feature-card">
           <div class="feature-icon">03</div>
           <h3>Riwayat &amp; Evaluasi</h3>
-          <p>Simpan riwayat prediksi ke akun Anda dan lihat Confusion Matrix serta sampel dataset asli secara langsung.</p>
+          <p>Simpan riwayat prediksi ke akun Anda dan lihat Confusion Matrix serta sampel dataset asli secara langsung.
+          </p>
         </article>
       </section>
     </main>
@@ -123,7 +127,8 @@
         </div>
         <div class="field">
           <label for="loginPassword">Password</label>
-          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required />
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password"
+            required />
         </div>
         <button type="submit" class="btn-primary btn-block" id="loginSubmitBtn">Masuk</button>
       </form>
@@ -131,7 +136,7 @@
       <form id="registerForm" hidden novalidate>
         <div class="field">
           <label for="regFullName">Nama Lengkap</label>
-          <input id="regFullName" type="text" placeholder="Contoh: Galang Pratama" required />
+          <input id="regFullName" type="text" placeholder="Contoh: Zahra Putri" required />
         </div>
         <div class="field">
           <label for="regUsername">Username</label>
@@ -163,24 +168,42 @@
 
       <nav class="side-nav" aria-label="Navigasi">
         <button type="button" class="side-link is-active" data-page="dashboard">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <rect x="14" y="14" width="7" height="7" rx="1" />
+          </svg>
           <span>Dashboard</span>
         </button>
         <button type="button" class="side-link" data-page="predict">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
           <span>Cek Prediksi</span>
         </button>
         <button type="button" class="side-link" data-page="history">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <polyline points="12 7 12 12 15 15" />
+          </svg>
           <span>Riwayat</span>
           <span class="nav-count" id="navHistoryCount">0</span>
         </button>
         <button type="button" class="side-link" data-page="data">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18" />
+            <path d="m19 9-5 5-4-4-3 3" />
+          </svg>
           <span>Data &amp; Evaluasi</span>
         </button>
         <button type="button" class="side-link" data-page="about">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
           <span>Tentang Model</span>
         </button>
       </nav>
@@ -217,7 +240,11 @@
             <div class="kpi-head">
               <span class="kpi-label">Akurasi Model</span>
               <span class="kpi-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="5"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="4" />
+                  <line x1="12" y1="3" x2="12" y2="5" />
+                </svg>
               </span>
             </div>
             <strong class="kpi-value" id="dashAcc">—</strong>
@@ -227,7 +254,10 @@
             <div class="kpi-head">
               <span class="kpi-label">Skor ROC-AUC</span>
               <span class="kpi-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 3v18h18" />
+                  <path d="m7 15 4-4 3 3 5-6" />
+                </svg>
               </span>
             </div>
             <strong class="kpi-value" id="dashAuc">—</strong>
@@ -237,7 +267,11 @@
             <div class="kpi-head">
               <span class="kpi-label">Total Data Dataset</span>
               <span class="kpi-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                  <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+                </svg>
               </span>
             </div>
             <strong class="kpi-value" id="dashRows">—</strong>
@@ -247,7 +281,10 @@
             <div class="kpi-head">
               <span class="kpi-label">Riwayat Prediksi Anda</span>
               <span class="kpi-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15 15" />
+                </svg>
               </span>
             </div>
             <strong class="kpi-value" id="dashHistoryCount">0</strong>
@@ -344,12 +381,8 @@
                 <label for="reviewInput">Isi Ulasan Produk</label>
                 <span class="muted-counter" id="reviewCounter">0 kata</span>
               </div>
-              <textarea
-                id="reviewInput"
-                rows="5"
-                maxlength="4000"
-                placeholder="Tulis ulasan pelanggan (Bahasa Indonesia atau Inggris)..."
-              ></textarea>
+              <textarea id="reviewInput" rows="5" maxlength="4000"
+                placeholder="Tulis ulasan pelanggan (Bahasa Indonesia atau Inggris)..."></textarea>
               <span class="field-err" id="errReview" hidden></span>
             </div>
 
@@ -392,7 +425,8 @@
               </div>
 
               <div class="msg-box warn" id="oovBanner" hidden>
-                Kata-kata pada ulasan belum dikenali kamus model. Gunakan kata yang lebih jelas tentang bahan, ukuran, atau kenyamanan.
+                Kata-kata pada ulasan belum dikenali kamus model. Gunakan kata yang lebih jelas tentang bahan, ukuran,
+                atau kenyamanan.
               </div>
 
               <div class="review-hl-wrap">
@@ -424,28 +458,6 @@
                 <button type="button" class="btn-link" id="openHistoryFromResult">Lihat Riwayat</button>
               </div>
             </div>
-          </div>
-        </div>
-
-        <div class="card batch-card">
-          <div class="card-top">
-            <div>
-              <h2>Prediksi Massal (Upload CSV)</h2>
-              <p class="batch-sub">Unggah file CSV berisi banyak ulasan sekaligus untuk diprediksi secara otomatis.</p>
-            </div>
-            <button type="button" class="btn-chip" id="batchTemplateBtn">Unduh Template CSV</button>
-          </div>
-          <div class="batch-controls">
-            <input type="file" id="batchCsvInput" accept=".csv" />
-            <button type="button" class="btn-primary" id="batchRunBtn">Proses CSV</button>
-          </div>
-          <div id="batchSummary" class="batch-summary" hidden>
-            <div class="batch-stats">
-              <span>Total Diproses: <strong id="batchTotalCount">0</strong></span>
-              <span>Direkomendasikan: <strong id="batchPosCount">0</strong></span>
-              <span>Tidak Direkomendasikan: <strong id="batchNegCount">0</strong></span>
-            </div>
-            <button type="button" class="btn-secondary" id="batchDownloadBtn">Unduh Hasil CSV</button>
           </div>
         </div>
       </section>
@@ -541,13 +553,16 @@
             <span class="muted-counter" id="datasetCountInfo">Memuat…</span>
           </div>
           <div class="filter-bar">
-            <select id="filterDepartment"><option value="">Semua Kategori</option></select>
+            <select id="filterDepartment">
+              <option value="">Semua Kategori</option>
+            </select>
             <select id="filterLabel">
               <option value="">Semua Label</option>
               <option value="1">Direkomendasikan</option>
               <option value="0">Tidak Direkomendasikan</option>
             </select>
-            <input id="filterSearch" type="search" placeholder="Cari kata bahasa Inggris (mis. dress, soft, small)..." />
+            <input id="filterSearch" type="search"
+              placeholder="Cari kata bahasa Inggris (mis. dress, soft, small)..." />
           </div>
           <div class="sample-list" id="sampleGrid"></div>
           <div class="pager-row">
@@ -571,16 +586,21 @@
           <div class="card">
             <h2 class="sub-h">Alur Pipeline (`ColumnTransformer`)</h2>
             <ol class="simple-steps">
-              <li><strong>Fitur Numerik</strong> (<code>Age</code>, <code>Positive Feedback Count</code>): <code>SimpleImputer(median)</code> → <code>StandardScaler</code></li>
-              <li><strong>Fitur Kategorikal</strong> (<code>Division</code>, <code>Department</code>, <code>Class</code>): <code>SimpleImputer(Unknown)</code> → <code>OneHotEncoder</code></li>
-              <li><strong>Fitur Teks</strong> (<code>full_review</code>): <code>TfidfVectorizer(max_features=5000, ngram_range=(1,2))</code></li>
+              <li><strong>Fitur Numerik</strong> (<code>Age</code>, <code>Positive Feedback Count</code>):
+                <code>SimpleImputer(median)</code> → <code>StandardScaler</code></li>
+              <li><strong>Fitur Kategorikal</strong> (<code>Division</code>, <code>Department</code>,
+                <code>Class</code>): <code>SimpleImputer(Unknown)</code> → <code>OneHotEncoder</code></li>
+              <li><strong>Fitur Teks</strong> (<code>full_review</code>):
+                <code>TfidfVectorizer(max_features=5000, ngram_range=(1,2))</code></li>
               <li><strong>Classifier</strong>: <code>LogisticRegression(C=1.5, class_weight='balanced')</code></li>
             </ol>
           </div>
           <div class="card">
             <h2 class="sub-h">Target &amp; Pencegahan Data Leakage</h2>
-            <p class="about-p">Model memprediksi kolom <code>Recommended IND</code> (<strong>1</strong> = Direkomendasikan, <strong>0</strong> = Tidak Direkomendasikan) pada 19.662 ulasan bersih.</p>
-            <p class="about-p">Kolom <code>Rating</code> dan <code>Clothing ID</code> dikecualikan dari fitur latih agar tidak terjadi kebocoran data (<em>data leakage</em>).</p>
+            <p class="about-p">Model memprediksi kolom <code>Recommended IND</code> (<strong>1</strong> =
+              Direkomendasikan, <strong>0</strong> = Tidak Direkomendasikan) pada 19.662 ulasan bersih.</p>
+            <p class="about-p">Kolom <code>Rating</code> dan <code>Clothing ID</code> dikecualikan dari fitur latih agar
+              tidak terjadi kebocoran data (<em>data leakage</em>).</p>
             <div class="about-metrics">
               <span>Akurasi Uji: <strong>88.99%</strong></span>
               <span>ROC-AUC: <strong>0.9435</strong></span>
@@ -596,4 +616,5 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script type="module" src="/static/app.js"></script>
 </body>
+
 </html>

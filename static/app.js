@@ -200,7 +200,42 @@ function showAuthScreen(infoMessage = "", mode = "login") {
   }
 }
 
+function canAccessPage(pageName) {
+  const role = state.user?.role;
+  if (role === "admin") {
+    return pageName !== "predict" && pageName !== "history";
+  }
+  if (role === "user") {
+    return pageName !== "data";
+  }
+  return true;
+}
+
+function applyRoleVisibility(role) {
+  const isAdmin = role === "admin";
+  els.sideLinks.forEach((btn) => {
+    const page = btn.dataset.page;
+    if (isAdmin) {
+      btn.hidden = page === "predict" || page === "history";
+    } else {
+      btn.hidden = page === "data";
+    }
+  });
+  if (els.goPredictBtn) els.goPredictBtn.hidden = isAdmin;
+  if (els.goHistoryBtn) els.goHistoryBtn.hidden = isAdmin;
+}
+
 function switchPage(pageName) {
+  if (!canAccessPage(pageName)) {
+    showToast(
+      state.user?.role === "admin"
+        ? "Akun admin hanya dapat mengakses Dashboard, Data & Evaluasi, dan Tentang Model."
+        : "Menu Data & Evaluasi hanya tersedia untuk akun admin.",
+      "error"
+    );
+    return;
+  }
+
   els.sideLinks.forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.page === pageName);
   });
@@ -665,24 +700,6 @@ async function runPrediction(saveToDb = true) {
   }
 }
 
-async function loadRandomSample() {
-  els.fillRandomBtn.disabled = true;
-
-  try {
-    const resp = await fetch("/api/dataset/random");
-    if (resp.status === 401) {
-      showAuthScreen("Sesi berakhir. Silakan login kembali.");
-      return;
-    }
-    const row = await resp.json();
-    applyInputToForm(row, {
-      groundTruth: { recommended_ind: row.recommended_ind, rating: row.rating },
-    });
-  } finally {
-    els.fillRandomBtn.disabled = false;
-  }
-}
-
 async function loadEvaluation() {
   els.confusionMatrixBox.innerHTML = `<div class="skeleton-block tall"></div><div class="skeleton-block"></div>`;
   els.deptBreakdownBox.innerHTML = `<div class="skeleton-block"></div><div class="skeleton-block"></div><div class="skeleton-block"></div>`;
@@ -875,8 +892,12 @@ async function enterApp(user) {
   els.authScreen.hidden = true;
   els.appShell.hidden = false;
   els.sidebarUserName.textContent = user.full_name;
-  els.sidebarUserHandle.textContent = `@${user.username}`;
-  els.welcomeText.textContent = `Halo ${user.full_name}, berikut ringkasan performa model AI saat ini.`;
+  els.sidebarUserHandle.textContent = `@${user.username} · ${user.role}`;
+  els.welcomeText.textContent =
+    user.role === "admin"
+      ? `Halo ${user.full_name} (Admin), berikut ringkasan performa model AI.`
+      : `Halo ${user.full_name}, berikut ringkasan performa model AI saat ini.`;
+  applyRoleVisibility(user.role);
   switchPage("dashboard");
 
   const resp = await fetch("/api/metadata");
@@ -907,7 +928,12 @@ async function enterApp(user) {
   clearFieldErrors();
   updateReviewCounter();
 
-  await fetchHistory();
+  if (user.role === "user") {
+    await fetchHistory();
+  } else {
+    state.history = [];
+    renderHistoryViews();
+  }
 }
 
 async function handleLogin(e) {
@@ -1116,144 +1142,6 @@ async function init() {
   }
   if (els.historyStatusFilter) {
     els.historyStatusFilter.addEventListener("change", renderHistoryViews);
-  }
-
-  let batchResults = [];
-  if (els.batchTemplateBtn) {
-    els.batchTemplateBtn.addEventListener("click", () => {
-      const sample = [
-        "age,positive_feedback_count,division_name,department_name,class_name,title,review_text",
-        '28,2,General,Dresses,Dresses,"Nyaman dipakai","Bahannya lembut dan pas di badan."',
-        '35,4,General,Tops,Blouses,"Kekecilan","Bahan tipis dan terlalu sempit, mau dikembalikan."',
-      ].join("\r\n");
-      const blob = new Blob(["\uFEFF" + sample], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "template-prediksi-ulasmode.csv";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast("Template CSV berhasil diunduh.");
-    });
-  }
-
-  function parseCsvRows(text) {
-    const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim());
-    if (lines.length < 2) return [];
-    const splitLine = (line) => {
-      const out = [];
-      let cur = "";
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"' && line[i + 1] === '"') {
-          cur += '"';
-          i++;
-        } else if (ch === '"') {
-          inQuotes = !inQuotes;
-        } else if (ch === "," && !inQuotes) {
-          out.push(cur.trim());
-          cur = "";
-        } else {
-          cur += ch;
-        }
-      }
-      out.push(cur.trim());
-      return out;
-    };
-    const headers = splitLine(lines[0]).map((h) => h.toLowerCase());
-    return lines.slice(1).map((line) => {
-      const vals = splitLine(line);
-      const obj = {};
-      headers.forEach((h, i) => {
-        obj[h] = vals[i] ?? "";
-      });
-      return obj;
-    });
-  }
-
-  if (els.batchRunBtn) {
-    els.batchRunBtn.addEventListener("click", async () => {
-      const file = els.batchCsvInput?.files?.[0];
-      if (!file) {
-        showToast("Pilih file CSV terlebih dahulu.", "error");
-        return;
-      }
-      const text = await file.text();
-      const rows = parseCsvRows(text);
-      if (!rows.length) {
-        showToast("File CSV kosong atau format tidak sesuai.", "error");
-        return;
-      }
-
-      els.batchRunBtn.disabled = true;
-      els.batchRunBtn.textContent = "Memproses…";
-      batchResults = [];
-      let pos = 0;
-      let neg = 0;
-
-      for (const r of rows) {
-        const payload = {
-          age: Number.parseInt(r.age, 10) || 28,
-          positive_feedback_count: Number.parseInt(r.positive_feedback_count, 10) || 0,
-          division_name: r.division_name || "General",
-          department_name: r.department_name || "Dresses",
-          class_name: r.class_name || "Dresses",
-          title: r.title || "",
-          review_text: r.review_text || "",
-          save_history: false,
-        };
-        try {
-          const resp = await fetch("/api/predict", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-          });
-          if (resp.ok) {
-            const res = await resp.json();
-            if (res.prediction === 1) pos++;
-            else neg++;
-            batchResults.push({
-              ...payload,
-              status: res.label_id,
-              confidence_pct: (res.confidence * 100).toFixed(1),
-            });
-          }
-        } catch {
-          // Lewati baris gagal
-        }
-      }
-
-      els.batchRunBtn.disabled = false;
-      els.batchRunBtn.textContent = "Proses CSV";
-      els.batchTotalCount.textContent = String(batchResults.length);
-      els.batchPosCount.textContent = `${pos} (${batchResults.length ? ((pos / batchResults.length) * 100).toFixed(1) : 0}%)`;
-      els.batchNegCount.textContent = `${neg} (${batchResults.length ? ((neg / batchResults.length) * 100).toFixed(1) : 0}%)`;
-      els.batchSummary.hidden = false;
-      showToast(`Prediksi massal selesai (${batchResults.length} baris).`);
-    });
-  }
-
-  if (els.batchDownloadBtn) {
-    els.batchDownloadBtn.addEventListener("click", () => {
-      if (!batchResults.length) return;
-      const csvCell = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
-      const headers = ["age", "positive_feedback_count", "division_name", "department_name", "class_name", "title", "review_text", "status_prediksi", "keyakinan_persen"];
-      const lines = batchResults.map((r) => [r.age, r.positive_feedback_count, r.division_name, r.department_name, r.class_name, r.title, r.review_text, r.status, r.confidence_pct]);
-      const csv = "\uFEFF" + [headers, ...lines].map((row) => row.map(csvCell).join(",")).join("\r\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "hasil-prediksi-massal-ulasmode.csv";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast("Hasil prediksi massal berhasil diunduh.");
-    });
   }
 
   els.clearHistoryBtn.addEventListener("click", async () => {
