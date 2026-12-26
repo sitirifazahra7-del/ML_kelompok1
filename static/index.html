@@ -4,171 +4,346 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UlasMode — Prediksi Rekomendasi Produk</title>
+  <meta name="description"
+    content="Veloura — Analisis ulasan dan prediksi rekomendasi busana wanita berbasis Machine Learning untuk pembeli, kurator, dan pengelola koleksi." />
+  <title>Veloura — Analisis Ulasan Busana Wanita</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 
 <body>
-  <!-- HALAMAN 0: LANDING / HALAMAN UTAMA -->
+  <a href="#mainContent" class="skip-link visually-hidden">Langsung ke konten utama</a>
+
+  <!-- LAYAR 0: LANDING PAGE -->
   <div id="landingScreen" class="landing-screen" hidden>
     <header class="landing-nav">
       <div class="landing-nav-inner">
-        <div class="landing-brand">
-          <span class="landing-brand-dot"></span>
-          <span>UlasMode</span>
+        <a href="#top" class="landing-brand" aria-label="Beranda Veloura">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="currentColor" />
+            <path d="M19 20L32 45L45 20" stroke="#FAF6F3" stroke-width="4.8" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M44 17H50" stroke="#E5B9A8" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+          <span class="brand-wordmark">Veloura</span>
+        </a>
+
+        <nav class="landing-links" aria-label="Navigasi beranda">
+          <a href="#cara-kerja">Cara Kerja</a>
+          <a href="#ruang-kerja">Ruang Kerja</a>
+        </nav>
+
+        <div class="landing-nav-actions" id="landingGuestActions">
+          <button type="button" class="btn-ghost btn-nav" id="landingLoginBtn">Masuk</button>
+          <button type="button" class="btn-primary btn-nav" id="landingRegisterBtn">Daftar</button>
         </div>
-        <div class="landing-nav-actions">
-          <button type="button" class="btn-ghost" id="landingLoginBtn">Masuk</button>
-          <button type="button" class="btn-primary" id="landingRegisterBtn">Daftar Akun</button>
+
+        <div class="landing-nav-actions" id="landingUserActions" hidden>
+          <span class="session-text" id="landingUserGreeting">Masuk</span>
+          <button type="button" class="btn-primary btn-nav" id="landingOpenAppBtn">Workspace</button>
+          <button type="button" class="btn-ghost btn-nav" id="landingLogoutBtn">Keluar</button>
         </div>
       </div>
     </header>
 
-    <main class="landing-main">
-      <section class="landing-hero">
+    <main id="landingMain" class="landing-main" tabindex="-1">
+      <section class="landing-hero" id="top">
         <div class="landing-hero-copy">
-          <h1>Prediksi Rekomendasi Busana Wanita dari Ulasan Pelanggan</h1>
+          <p class="editorial-kicker">Kurasi Ulasan Busana Wanita</p>
+          <h1>Pahami suara pelanggan di setiap <em>koleksi busana</em></h1>
           <p class="landing-lead">
-            Analisis otomatis apakah sebuah produk pakaian akan direkomendasikan pelanggan berdasarkan teks ulasan,
-            kategori busana, dan profil pembeli—lengkap dengan sorotan kata kunci yang memengaruhi keputusan model.
+            Baca sinyal kepuasan ukuran, kenyamanan kain, hingga risiko retur dari ribuan ulasan pelanggan—terjemahannya
+            langsung jelas dalam Bahasa Indonesia maupun Inggris.
           </p>
           <div class="landing-cta-row">
-            <button type="button" class="btn-primary btn-lg" id="landingStartBtn">Mulai Prediksi Sekarang</button>
+            <button type="button" class="btn-primary btn-lg" id="landingStartBtn">Masuk ke Workspace</button>
+            <button type="button" class="btn-secondary btn-lg" id="landingQuickDemoBtn">Masuk sebagai Penguji</button>
           </div>
-          <div class="landing-stats">
-            <div class="landing-stat">
-              <strong>88.99%</strong>
-              <span>Akurasi Model</span>
+
+          <dl class="landing-stats">
+            <div class="landing-stat-item">
+              <dt>Ulasan Terkurasi</dt>
+              <dd class="num-tabular">19.662</dd>
+              <span class="stat-note">6 kategori busana wanita</span>
             </div>
-            <div class="landing-stat">
-              <strong>0.9435</strong>
-              <span>Skor ROC-AUC</span>
+            <div class="landing-stat-item">
+              <dt>Akurasi Uji</dt>
+              <dd class="num-tabular">88,99%</dd>
+              <span class="stat-note">Validasi pada 3.933 data uji</span>
             </div>
-            <div class="landing-stat">
-              <strong>19.662</strong>
-              <span>Data Ulasan Bersih</span>
+            <div class="landing-stat-item">
+              <dt>Skor Pemisahan (ROC-AUC)</dt>
+              <dd class="num-tabular">0,9435</dd>
+              <span class="stat-note">Tanpa bocoran rating bintang</span>
             </div>
-          </div>
+          </dl>
         </div>
 
-        <div class="landing-preview">
-          <div class="preview-card">
-            <div class="preview-card-head">
-              <span class="preview-pill">Contoh Hasil Analisis</span>
-              <span class="preview-cat">Dresses • Ukuran Reguler</span>
+        <aside class="studio-tester" aria-label="Uji coba langsung prediksi ulasan">
+          <div class="studio-tester-head">
+            <div>
+              <span class="studio-tester-kicker">Uji Coba Langsung</span>
+              <h2 class="studio-tester-title">Tes Ulasan Tanpa Login</h2>
             </div>
-            <p class="preview-quote">
-              “Bahannya <mark class="hl-pos">lembut</mark>, <mark class="hl-pos">nyaman dipakai</mark> seharian, dan
-              ukurannya <mark class="hl-pos">pas di badan</mark>.”
-            </p>
-            <div class="preview-verdict">
-              <div>
-                <span class="preview-verdict-label">Prediksi Model</span>
-                <strong class="preview-verdict-status">Direkomendasikan</strong>
-              </div>
-              <div class="preview-prob">94.2%</div>
-            </div>
-            <div class="preview-bar">
-              <div class="preview-bar-fill" style="width: 94.2%"></div>
-            </div>
+            <select id="landingDeptSelect" class="studio-compact-select" aria-label="Pilih kategori pakaian">
+              <option value="Dresses" data-cls="Dresses">Gaun &amp; Dress</option>
+              <option value="Tops" data-cls="Blouses">Atasan &amp; Blus</option>
+              <option value="Bottoms" data-cls="Jeans">Bawahan &amp; Jeans</option>
+              <option value="Jackets" data-cls="Jackets">Jaket &amp; Luaran</option>
+            </select>
           </div>
-        </div>
+
+          <div class="sample-switcher" role="tablist" aria-label="Contoh cepat ulasan">
+            <button type="button" role="tab" class="preview-tab is-active" aria-selected="true"
+              data-sample="pos">Gaun Pesta</button>
+            <button type="button" role="tab" class="preview-tab" aria-selected="false"
+              data-sample="neg">Keluhan Ukuran</button>
+            <button type="button" role="tab" class="preview-tab" aria-selected="false"
+              data-sample="work">Blus Kerja</button>
+          </div>
+
+          <form id="landingDemoForm" class="studio-demo-form" novalidate>
+            <label for="landingReviewInput" class="visually-hidden">Tulis ulasan untuk diuji</label>
+            <textarea id="landingReviewInput" rows="3" maxlength="1000"
+              placeholder="Tulis ulasan singkat tentang bahan, ukuran, atau kenyamanan pakaian...">Bahannya lembut, nyaman dipakai seharian, dan ukurannya pas di badan.</textarea>
+            <div class="studio-form-bar">
+              <span class="studio-hint" id="landingDemoCat">Gaun &amp; Dress · Reguler</span>
+              <button type="submit" class="btn-primary btn-sm" id="landingDemoRunBtn">Analisis Ulasan</button>
+            </div>
+          </form>
+
+          <div class="studio-result" id="landingPreviewResult">
+            <div class="studio-result-top">
+              <div>
+                <span class="studio-score-label" id="landingPreviewScoreLabel">Keyakinan Direkomendasikan</span>
+                <strong class="studio-verdict pos" id="landingPreviewVerdict">Direkomendasikan</strong>
+              </div>
+              <span class="studio-score-num pos num-tabular" id="landingPreviewProb">94,2%</span>
+            </div>
+            <div class="studio-quote-highlight" id="landingPreviewQuote">
+              “Bahannya <mark class="hl-token pos">lembut</mark>, <mark class="hl-token pos">nyaman dipakai</mark> seharian, dan ukurannya <mark class="hl-token pos">pas di badan</mark>.”
+            </div>
+            <p class="studio-result-note" id="landingPreviewSub">
+              Material nyaman dan potongan pas menjadi pendorong utama rekomendasi.
+            </p>
+          </div>
+        </aside>
       </section>
 
-      <section class="landing-features">
-        <article class="landing-feature-card">
-          <div class="feature-icon">01</div>
-          <h3>Prediksi Multi-Fitur</h3>
-          <p>Menggabungkan teks ulasan (TF-IDF), kategori pakaian (One-Hot Encoding), serta usia dan feedback pelanggan.
-          </p>
-        </article>
-        <article class="landing-feature-card">
-          <div class="feature-icon">02</div>
-          <h3>Sorotan Kata Kunci</h3>
-          <p>Menampilkan kata-kata positif dan negatif dari ulasan Anda (mendukung Bahasa Indonesia &amp; Inggris) yang
-            paling berpengaruh.</p>
-        </article>
-        <article class="landing-feature-card">
-          <div class="feature-icon">03</div>
-          <h3>Riwayat &amp; Evaluasi</h3>
-          <p>Simpan riwayat prediksi ke akun Anda dan lihat Confusion Matrix serta sampel dataset asli secara langsung.
-          </p>
-        </article>
+      <section class="editorial-band" id="cara-kerja" aria-labelledby="howHeading">
+        <div class="band-head">
+          <p class="editorial-kicker">Alur Kerja</p>
+          <h2 id="howHeading">Dari kalimat ulasan menjadi keputusan yang terbaca</h2>
+        </div>
+        <ol class="editorial-steps">
+          <li class="editorial-step">
+            <span class="step-num num-tabular">01</span>
+            <h3>Bahasa Indonesia &amp; Inggris</h3>
+            <p>Ulasan kasual berbahasa Indonesia otomatis dipetakan ke kosakata fashion terlatih termasuk ungkapan
+              negasi seperti <em>tidak menerawang</em> atau <em>agak kebesaran</em>.</p>
+          </li>
+          <li class="editorial-step">
+            <span class="step-num num-tabular">02</span>
+            <h3>Aspek Bahan, Fit &amp; Retur</h3>
+            <p>Setiap prediksi merangkum faktor paling menentukan—kesesuaian ukuran, kenyamanan kain, kerapian
+              jahitan, hingga sinyal pengembalian.</p>
+          </li>
+          <li class="editorial-step">
+            <span class="step-num num-tabular">03</span>
+            <h3>Penjelasan Terukur</h3>
+            <p>Untuk kebutuhan riset dan audit, tersedia pembedahan bobot fitur dan kata pendorong langsung di balik
+              keputusan model.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="editorial-band" id="ruang-kerja" aria-labelledby="rolesHeading">
+        <div class="band-head">
+          <p class="editorial-kicker">Dua Peran Workspace</p>
+          <h2 id="rolesHeading">Satu sistem untuk analisis pribadi maupun kurasi dataset</h2>
+        </div>
+        <div class="editorial-columns">
+          <div class="editorial-col">
+            <span class="col-tag">Akun Pengguna</span>
+            <h3>Simpan riwayat &amp; bandingkan koleksi</h3>
+            <p>Uji ulasan pelanggan sebanyak mungkin, lacak riwayat per kategori busana, urutkan berdasarkan keyakinan,
+              dan ekspor ke CSV kapan saja.</p>
+          </div>
+          <div class="editorial-col">
+            <span class="col-tag muted">Akun Administrator</span>
+            <h3>Evaluasi metrik uji &amp; telusuri 19.662 sampel</h3>
+            <p>Pantau Confusion Matrix, akurasi per kelas, kata berbobot terkuat, jalankan simulator bebas log, serta
+              kelola akun dan log audit.</p>
+          </div>
+        </div>
       </section>
     </main>
 
     <footer class="landing-footer">
-      <span>UlasMode — Sistem Prediksi Rekomendasi Busana Wanita</span>
+      <span>Veloura — Sistem Analisis &amp; Rekomendasi Busana Wanita</span>
     </footer>
   </div>
 
-  <!-- HALAMAN 1: LOGIN -->
+  <!-- LAYAR 1: MASUK & DAFTAR AKUN -->
   <div id="authScreen" class="auth-screen" hidden>
-    <div class="auth-card">
-      <button type="button" class="btn-link auth-back-btn" id="authBackBtn">Kembali ke Halaman Utama</button>
-      <div class="auth-logo">UlasMode</div>
-      <p class="auth-subtitle">Sistem prediksi rekomendasi ulasan busana wanita</p>
-
-      <div class="auth-tabs" role="tablist">
-        <button type="button" class="auth-tab is-active" id="authTabLogin">Masuk</button>
-        <button type="button" class="auth-tab" id="authTabRegister">Daftar Akun</button>
-      </div>
-
-      <div class="msg-box info" id="authInfo" hidden></div>
-      <div class="msg-box error" id="authError" hidden></div>
-
-      <form id="loginForm" novalidate>
-        <div class="field">
-          <label for="loginUsername">Username</label>
-          <input id="loginUsername" type="text" autocomplete="username" placeholder="Masukkan username" required />
+    <main class="auth-shell">
+      <aside class="auth-showcase" aria-hidden="true">
+        <div class="auth-showcase-top">
+          <div class="auth-brand-light">
+            <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+              <rect width="64" height="64" rx="16" fill="rgba(255,255,255,0.16)" />
+              <path d="M19 20L32 45L45 20" stroke="#FAF6F3" stroke-width="4.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M44 17H50" stroke="#E5B9A8" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+            <span>Veloura</span>
+          </div>
         </div>
-        <div class="field">
-          <label for="loginPassword">Password</label>
-          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password"
-            required />
-        </div>
-        <button type="submit" class="btn-primary btn-block" id="loginSubmitBtn">Masuk</button>
-      </form>
 
-      <form id="registerForm" hidden novalidate>
-        <div class="field">
-          <label for="regFullName">Nama Lengkap</label>
-          <input id="regFullName" type="text" placeholder="Contoh: Zahra Putri" required />
+        <div class="auth-showcase-body">
+          <h2>Ruang kerja ulasan busana yang jernih dan terukur.</h2>
+          <p>Uji ulasan produk, simpan riwayat analisis pribadi, atau tinjau evaluasi performa pada 19.662 ulasan
+            busana wanita.</p>
         </div>
-        <div class="field">
-          <label for="regUsername">Username</label>
-          <input id="regUsername" type="text" placeholder="Minimal 3 karakter" required />
-        </div>
-        <div class="field">
-          <label for="regPassword">Password</label>
-          <input id="regPassword" type="password" placeholder="Minimal 6 karakter" required />
-        </div>
-        <button type="submit" class="btn-primary btn-block" id="registerSubmitBtn">Buat Akun</button>
-      </form>
 
-      <div class="auth-demo">
-        <span>Akun uji coba:</span>
-        <button type="button" class="btn-link demo-fill-btn" data-user="admin" data-pass="admin123">
-          Masuk sebagai Admin (admin / admin123)
-        </button>
-      </div>
-    </div>
+        <div class="auth-showcase-meta num-tabular">
+          <div>
+            <span>Akurasi Uji</span>
+            <strong>88,99%</strong>
+          </div>
+          <div>
+            <span>ROC-AUC</span>
+            <strong>0,9435</strong>
+          </div>
+        </div>
+      </aside>
+
+      <section class="auth-panel">
+        <div class="auth-panel-top">
+          <button type="button" class="btn-ghost btn-sm auth-back-btn" id="authBackBtn">← Beranda</button>
+          <span class="auth-mobile-brand">Veloura</span>
+        </div>
+
+        <h1 id="authHeading" class="auth-heading">Masuk ke Workspace</h1>
+        <p class="auth-subtitle">Gunakan akun terdaftar Anda atau buat akun baru dalam sekejap.</p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Pilih mode autentikasi">
+          <button type="button" role="tab" aria-selected="true" class="auth-tab is-active"
+            id="authTabLogin">Masuk</button>
+          <button type="button" role="tab" aria-selected="false" class="auth-tab" id="authTabRegister">Daftar
+            Akun</button>
+        </div>
+
+        <div class="msg-box info" id="authInfo" role="status" hidden></div>
+        <div class="msg-box error" id="authError" role="alert" hidden></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginUsername">Username</label>
+            <input id="loginUsername" name="username" type="text" autocomplete="username" autocorrect="off"
+              autocapitalize="none" spellcheck="false" enterkeyhint="next" placeholder="Masukkan username"
+              data-error="errLoginUser" required />
+            <div class="field-err" id="errLoginUser" hidden></div>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Kata Sandi</label>
+            <div class="pw-wrap">
+              <input id="loginPassword" name="password" type="password" autocomplete="current-password"
+                enterkeyhint="done" placeholder="Masukkan kata sandi" data-error="errLoginPass" required />
+              <button type="button" class="pw-toggle" id="toggleLoginPw" aria-pressed="false"
+                aria-label="Tampilkan kata sandi">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div class="field-err" id="errLoginPass" hidden></div>
+          </div>
+          <button type="submit" class="btn-primary btn-block" id="loginSubmitBtn">Masuk ke Workspace</button>
+        </form>
+
+        <form id="registerForm" hidden novalidate>
+          <div class="field">
+            <label for="regFullName">Nama Lengkap</label>
+            <input id="regFullName" name="full_name" type="text" autocomplete="name" enterkeyhint="next"
+              placeholder="Contoh: Zahra Putri" data-error="errRegName" required />
+            <div class="field-err" id="errRegName" hidden></div>
+          </div>
+          <div class="field">
+            <label for="regUsername">Username</label>
+            <span class="field-hint" id="regUserHint">3–40 karakter: huruf, angka, titik, _ atau -.</span>
+            <input id="regUsername" name="username" type="text" autocomplete="username" autocorrect="off"
+              autocapitalize="none" spellcheck="false" enterkeyhint="next" minlength="3" maxlength="40"
+              pattern="^[a-zA-Z0-9_.-]+$" aria-describedby="regUserHint" data-error="errRegUser"
+              placeholder="Contoh: zahra_putri" required />
+            <div class="field-err" id="errRegUser" hidden></div>
+          </div>
+          <div class="field">
+            <label for="regPassword">Kata Sandi</label>
+            <span class="field-hint" id="regPassHint">Minimal 6 karakter.</span>
+            <div class="pw-wrap">
+              <input id="regPassword" name="new-password" type="password" autocomplete="new-password" enterkeyhint="done"
+                minlength="6" maxlength="128" aria-describedby="regPassHint" data-error="errRegPass"
+                placeholder="Minimal 6 karakter" required />
+              <button type="button" class="pw-toggle" id="toggleRegPw" aria-pressed="false"
+                aria-label="Tampilkan kata sandi baru">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+            <div class="field-err" id="errRegPass" hidden></div>
+          </div>
+          <button type="submit" class="btn-primary btn-block" id="registerSubmitBtn">Buat Akun Baru</button>
+        </form>
+
+        <div class="auth-demo">
+          <span class="auth-demo-label">Masuk cepat dengan akun demo:</span>
+          <div class="auth-demo-grid">
+            <button type="button" class="btn-secondary btn-sm demo-fill-btn" data-user="mahasiswa"
+              data-pass="uasml2026">
+              Demo Pembeli
+            </button>
+            <button type="button" class="btn-secondary btn-sm demo-fill-btn" data-user="admin" data-pass="admin123">
+              Demo Admin
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <!-- APLIKASI UTAMA -->
+  <!-- LAYAR 2: APLIKASI UTAMA -->
   <div id="appShell" class="app-shell" hidden>
-    <aside class="sidebar">
+    <aside class="sidebar" aria-label="Navigasi samping">
       <div class="sidebar-top">
-        <div class="sidebar-brand">UlasMode</div>
-        <div class="sidebar-tag">Rekomendasi Busana</div>
+        <a href="#top" class="sidebar-brand-row" id="sidebarBrandLink" title="Ke Halaman Utama">
+          <svg class="brand-mark" width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="currentColor" />
+            <path d="M19 20L32 45L45 20" stroke="#FAF6F3" stroke-width="4.8" stroke-linecap="round"
+              stroke-linejoin="round" />
+            <path d="M44 17H50" stroke="#E5B9A8" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div class="sidebar-brand">Veloura</div>
+            <div class="sidebar-tag" id="sidebarRoleSubtitle">Workspace Analisis</div>
+          </div>
+        </a>
       </div>
 
-      <nav class="side-nav" aria-label="Navigasi">
-        <button type="button" class="side-link is-active" data-page="dashboard">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <nav class="side-nav" id="sideNav" aria-label="Menu utama">
+        <button type="button" class="side-link is-active" data-page="dashboard" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
             <rect x="3" y="3" width="7" height="7" rx="1" />
             <rect x="14" y="3" width="7" height="7" rx="1" />
             <rect x="3" y="14" width="7" height="7" rx="1" />
@@ -176,30 +351,49 @@
           </svg>
           <span>Dashboard</span>
         </button>
+
         <button type="button" class="side-link" data-page="predict">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 20h9" />
-            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+            <line x1="7" y1="7" x2="7.01" y2="7" />
           </svg>
           <span>Cek Prediksi</span>
         </button>
+
         <button type="button" class="side-link" data-page="history">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
             <polyline points="12 7 12 12 15 15" />
           </svg>
           <span>Riwayat</span>
-          <span class="nav-count" id="navHistoryCount">0</span>
+          <span class="nav-count num-tabular" id="navHistoryCount">0</span>
         </button>
+
         <button type="button" class="side-link" data-page="data">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
             <path d="M3 3v18h18" />
             <path d="m19 9-5 5-4-4-3 3" />
           </svg>
           <span>Data &amp; Evaluasi</span>
         </button>
+
+        <button type="button" class="side-link" data-page="admin-users">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Monitor &amp; Pengguna</span>
+        </button>
+
         <button type="button" class="side-link" data-page="about">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
             <line x1="12" y1="16" x2="12" y2="12" />
             <line x1="12" y1="8" x2="12.01" y2="8" />
@@ -209,409 +403,1019 @@
       </nav>
 
       <div class="sidebar-footer">
-        <div class="user-info">
-          <strong id="sidebarUserName">Pengguna</strong>
-          <span id="sidebarUserHandle">@user</span>
+        <button type="button" class="user-card user-card-btn" id="openProfileBtn">
+          <div class="user-avatar" id="sidebarAvatar" aria-hidden="true">U</div>
+          <div class="user-info">
+            <strong id="sidebarUserName">Pengguna</strong>
+            <span id="sidebarUserHandle">@user</span>
+          </div>
+          <span class="visually-hidden">Pengaturan Profil</span>
+          <span class="user-edit-hint" aria-hidden="true">Edit</span>
+        </button>
+        <div class="sidebar-footer-actions">
+          <button type="button" class="btn-secondary btn-sm" id="goLandingBtn">Beranda</button>
+          <button type="button" class="btn-logout btn-sm" id="logoutBtn">Keluar</button>
         </div>
-        <button type="button" class="btn-secondary" id="goLandingBtn">Halaman Utama</button>
-        <button type="button" class="btn-logout" id="logoutBtn">Keluar</button>
       </div>
     </aside>
 
-    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <div class="main-column">
+      <header class="mobile-topbar">
+        <button type="button" class="btn-menu-toggle" id="mobileMenuBtn" aria-label="Buka menu navigasi"
+          aria-expanded="false" aria-controls="mobileNavDrawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <span class="mobile-brand">Veloura</span>
+        <span class="mobile-page-label" id="mobilePageTitle">Dashboard</span>
+      </header>
 
-    <main class="main-area">
-      <div class="mobile-topbar">
-        <button type="button" class="btn-menu-toggle" id="mobileMenuBtn" aria-label="Buka Menu">☰</button>
-        <span class="mobile-brand">UlasMode</span>
-      </div>
-      <!-- HALAMAN: DASHBOARD -->
-      <section class="page-section" id="page-dashboard">
-        <div class="page-header">
-          <div>
-            <h1>Dashboard</h1>
-            <p id="welcomeText">Ringkasan performa model dan aktivitas prediksi Anda.</p>
+      <main id="mainContent" class="main-area" tabindex="-1">
+        <!-- HALAMAN: DASHBOARD -->
+        <section class="page-section" id="page-dashboard">
+          <div class="page-header page-header-ruled">
+            <div>
+              <span class="editorial-kicker" id="dashBannerKicker">Ringkasan Akun</span>
+              <h1 id="dashPageTitle">Dashboard</h1>
+              <p id="welcomeText">Ringkasan aktivitas analisis dan rekomendasi Anda.</p>
+            </div>
+            <div class="page-actions" id="dashHeaderActions">
+              <button type="button" class="btn-primary" id="goPredictBtn">Mulai Cek Prediksi</button>
+              <button type="button" class="btn-primary" id="goDataEvalBtn" hidden>Evaluasi &amp; Dataset</button>
+              <button type="button" class="btn-secondary" id="goAdminSimQuickBtn" hidden>Simulator Model</button>
+            </div>
           </div>
-          <button type="button" class="btn-primary" id="goPredictBtn">Mulai Cek Prediksi</button>
-        </div>
 
-        <div class="kpi-grid">
-          <div class="card kpi-card">
-            <div class="kpi-head">
-              <span class="kpi-label">Akurasi Model</span>
-              <span class="kpi-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="9" />
-                  <circle cx="12" cy="12" r="4" />
-                  <line x1="12" y1="3" x2="12" y2="5" />
-                </svg>
-              </span>
+          <!-- DASHBOARD PENGGUNA -->
+          <div id="userDashboardView">
+            <div class="kpi-grid kpi-grid-3">
+              <div class="card kpi-card">
+                <span class="kpi-label">Total Analisis Anda</span>
+                <strong class="kpi-value num-tabular" id="dashUserTotal">0</strong>
+                <span class="kpi-sub">Tersimpan pada akun ini</span>
+              </div>
+              <div class="card kpi-card">
+                <span class="kpi-label">Rasio Direkomendasikan</span>
+                <strong class="kpi-value num-tabular" id="dashUserRecRate">—</strong>
+                <span class="kpi-sub" id="dashUserRecSub">Dari riwayat tersimpan</span>
+              </div>
+              <div class="card kpi-card">
+                <span class="kpi-label">Rata-rata Keyakinan</span>
+                <strong class="kpi-value num-tabular" id="dashUserAvgConf">—</strong>
+                <span class="kpi-sub" id="dashUserModelFootnote">Akurasi uji model: 88,99%</span>
+              </div>
             </div>
-            <strong class="kpi-value" id="dashAcc">—</strong>
-            <span class="kpi-sub">Pengujian 3.933 data uji</span>
-          </div>
-          <div class="card kpi-card">
-            <div class="kpi-head">
-              <span class="kpi-label">Skor ROC-AUC</span>
-              <span class="kpi-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M3 3v18h18" />
-                  <path d="m7 15 4-4 3 3 5-6" />
-                </svg>
-              </span>
-            </div>
-            <strong class="kpi-value" id="dashAuc">—</strong>
-            <span class="kpi-sub">Kualitas pemisahan kelas</span>
-          </div>
-          <div class="card kpi-card">
-            <div class="kpi-head">
-              <span class="kpi-label">Total Data Dataset</span>
-              <span class="kpi-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <ellipse cx="12" cy="5" rx="9" ry="3" />
-                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
-                  <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
-                </svg>
-              </span>
-            </div>
-            <strong class="kpi-value" id="dashRows">—</strong>
-            <span class="kpi-sub">Ulasan bersih (0 kosong)</span>
-          </div>
-          <div class="card kpi-card">
-            <div class="kpi-head">
-              <span class="kpi-label">Riwayat Prediksi Anda</span>
-              <span class="kpi-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="12" cy="12" r="9" />
-                  <polyline points="12 7 12 12 15 15" />
-                </svg>
-              </span>
-            </div>
-            <strong class="kpi-value" id="dashHistoryCount">0</strong>
-            <span class="kpi-sub">Tersimpan di akun ini</span>
-          </div>
-        </div>
 
-        <div class="eval-two">
+            <div class="dash-split">
+              <div class="card dash-card-stretch">
+                <div class="card-top">
+                  <h2 id="dashRecentHeading">5 Prediksi Terbaru</h2>
+                  <button type="button" class="btn-link" id="goHistoryBtn">Lihat Semua</button>
+                </div>
+                <div id="dashRecentEmpty" class="empty-note">
+                  Belum ada prediksi tersimpan. Klik <strong>Mulai Cek Prediksi</strong> untuk menguji ulasan pertama Anda.
+                </div>
+                <div class="table-wrap responsive-table-wrap" id="dashRecentWrap" tabindex="0" role="region"
+                  aria-labelledby="dashRecentHeading" hidden>
+                  <table class="data-table">
+                    <caption class="visually-hidden">Lima prediksi terbaru Anda</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Waktu</th>
+                        <th scope="col">Jenis</th>
+                        <th scope="col">Ulasan</th>
+                        <th scope="col">Keputusan</th>
+                        <th scope="col">Keyakinan</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashRecentBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card dash-card-stretch">
+                <div class="card-top">
+                  <h2>Proporsi Keputusan Anda</h2>
+                </div>
+                <div id="dashChartEmpty" class="empty-note">
+                  Grafik ringkasan muncul setelah Anda menyimpan minimal 1 hasil analisis.
+                </div>
+                <div id="dashChartWrap" class="chart-panel" hidden>
+                  <div class="chart-box chart-box-sm">
+                    <canvas id="dashHistoryChart" aria-label="Grafik proporsi prediksi Anda"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DASHBOARD ADMIN -->
+          <div id="adminDashboardView" hidden>
+            <div class="kpi-grid kpi-grid-4">
+              <div class="card kpi-card">
+                <span class="kpi-label">Akun Terdaftar</span>
+                <strong class="kpi-value num-tabular" id="dashAdminUsersTotal">0</strong>
+                <span class="kpi-sub" id="dashAdminUsersSub">Memuat ringkasan akun…</span>
+              </div>
+              <div class="card kpi-card">
+                <span class="kpi-label">Prediksi Tersimpan</span>
+                <strong class="kpi-value num-tabular" id="dashAdminPredTotal">0</strong>
+                <span class="kpi-sub" id="dashAdminPredSub">Seluruh pengguna aktif</span>
+              </div>
+              <div class="card kpi-card">
+                <span class="kpi-label">Rasio Rekomendasi</span>
+                <strong class="kpi-value num-tabular" id="dashAdminRecRate">—</strong>
+                <span class="kpi-sub" id="dashAdminConfSub">Rata-rata keyakinan global</span>
+              </div>
+              <div class="card kpi-card">
+                <span class="kpi-label">Akurasi Model Uji</span>
+                <strong class="kpi-value num-tabular" id="dashAdminModelAcc">—</strong>
+                <span class="kpi-sub" id="dashAdminModelSub">Memuat metrik uji…</span>
+              </div>
+            </div>
+
+            <div class="dash-split">
+              <div class="card dash-card-stretch">
+                <div class="card-top">
+                  <h2 id="dashAdminRecentHeading">Aktivitas Terbaru Pengguna</h2>
+                  <button type="button" class="btn-link" id="goAdminMonitorBtn">Buka Audit Lengkap</button>
+                </div>
+                <div id="dashAdminRecentEmpty" class="empty-note">
+                  Belum ada prediksi yang dijalankan oleh akun pengguna.
+                </div>
+                <div class="table-wrap responsive-table-wrap" id="dashAdminRecentWrap" tabindex="0" role="region"
+                  aria-labelledby="dashAdminRecentHeading" hidden>
+                  <table class="data-table">
+                    <caption class="visually-hidden">Lima aktivitas prediksi terbaru pengguna</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Pengguna</th>
+                        <th scope="col">Jenis</th>
+                        <th scope="col">Ulasan</th>
+                        <th scope="col">Keputusan</th>
+                        <th scope="col">Keyakinan</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashAdminRecentBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card dash-card-stretch">
+                <div class="card-top">
+                  <h2>Distribusi Hasil Global</h2>
+                </div>
+                <div id="dashAdminChartEmpty" class="empty-note">
+                  Grafik muncul setelah pengguna menyimpan prediksi.
+                </div>
+                <div id="dashAdminChartWrap" hidden>
+                  <div class="chart-box chart-box-sm">
+                    <canvas id="dashAdminTrafficChart" aria-label="Grafik distribusi prediksi global"></canvas>
+                  </div>
+                </div>
+                <div class="pipeline-mini-list" id="dashAdminPipelineSpecs"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HALAMAN: CEK PREDIKSI -->
+        <section class="page-section" id="page-predict" hidden>
+          <div class="page-header page-header-ruled">
+            <div>
+              <h1>Cek Prediksi Ulasan</h1>
+              <p>Pilih kategori pakaian dan tulis ulasan pembeli dalam Bahasa Indonesia atau Bahasa Inggris.</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn-secondary" id="randomSampleBtn">Ambil Sampel Dataset</button>
+              <button type="button" class="btn-secondary" id="resetPredictBtn">Bersihkan Form</button>
+            </div>
+          </div>
+
+          <div class="predict-grid">
+            <form id="predictForm" class="card" aria-labelledby="predictFormTitle" novalidate>
+              <div class="quick-bar" id="predictQuickBar">
+                <h2 id="predictFormTitle" class="sub-h">Detail Busana &amp; Ulasan</h2>
+                <span class="quick-hint">Coba dengan contoh cepat:</span>
+                <div class="preset-strip" id="presetButtons" aria-label="Contoh ulasan cepat"></div>
+              </div>
+
+              <div class="form-row-3 form-row-taxonomy">
+                <div class="field">
+                  <label for="departmentSelect">Kategori Pakaian</label>
+                  <select id="departmentSelect" name="department_name"></select>
+                </div>
+                <div class="field">
+                  <label for="classSelect">Jenis Pakaian</label>
+                  <select id="classSelect" name="class_name"></select>
+                </div>
+                <div class="field">
+                  <label for="divisionSelect">Tipe Ukuran</label>
+                  <select id="divisionSelect" name="division_name"></select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="titleInput">Judul Ulasan <span class="opt">(opsional)</span></label>
+                <input id="titleInput" name="title" type="text" maxlength="200"
+                  placeholder="Contoh: Bahan adem dan jatuhnya rapi" />
+              </div>
+
+              <div class="field">
+                <div class="label-split">
+                  <label for="reviewInput">Isi Ulasan Produk</label>
+                  <span class="muted-counter num-tabular" id="reviewCounter">0 kata</span>
+                </div>
+                <textarea id="reviewInput" name="review_text" rows="5" maxlength="4000" data-error="errReview"
+                  placeholder="Ceritakan pendapat tentang bahan, ukuran, jahitan, atau kenyamanan..."></textarea>
+                <div class="field-err" id="errReview" hidden></div>
+              </div>
+
+              <details class="phrase-drawer">
+                <summary>Sisipkan frasa cepat <span class="opt">(opsional)</span></summary>
+                <div class="phrase-helper-chips" id="phraseHelperButtons"></div>
+              </details>
+
+              <details class="phrase-drawer" id="contextFieldsDrawer">
+                <summary>
+                  Usia Pembeli (Opsional) <span class="opt" id="contextSummaryBadge">(Default: 28 thn)</span>
+                </summary>
+                <div class="drawer-inner-fields">
+                  <div class="field">
+                    <label for="ageInput">Usia Pembeli (15–100)</label>
+                    <input id="ageInput" name="age" type="number" min="15" max="100" value="28" data-error="errAge"
+                      required />
+                    <div class="field-err" id="errAge" hidden></div>
+                  </div>
+                </div>
+              </details>
+
+              <div class="checkbox-row">
+                <input type="checkbox" id="saveHistoryCheck" checked />
+                <label for="saveHistoryCheck">Simpan hasil analisis ke Riwayat saya</label>
+              </div>
+
+              <div class="msg-box error" id="formError" role="alert" hidden></div>
+
+              <button type="submit" class="btn-primary btn-block" id="predictBtn">
+                <span class="btn-label">Analisis &amp; Prediksi Sekarang</span>
+              </button>
+            </form>
+
+            <!-- PANEL HASIL PREDIKSI -->
+            <div class="card result-card">
+              <div id="resultEmpty" class="result-placeholder">
+                <span class="placeholder-tag">Menunggu Input</span>
+                <h2>Siap Menganalisis Ulasan</h2>
+                <p>Pilih contoh cepat atau tulis ulasan di sebelah kiri untuk melihat keputusan serta faktor penentunya.</p>
+                <ol class="simple-steps">
+                  <li>Membaca sinyal ulasan dalam Bahasa Indonesia atau Inggris</li>
+                  <li>Menimbang kategori busana dan konteks pembeli</li>
+                  <li>Merangkum aspek kekuatan dan kendala produk secara jelas</li>
+                </ol>
+              </div>
+
+              <div id="resultBody" hidden>
+                <div class="result-meta-bar" id="resultMetaBar" hidden></div>
+                <div class="gt-tag" id="groundTruthBanner" hidden></div>
+
+                <div class="verdict-box" id="verdictBox">
+                  <div class="verdict-top-row">
+                    <div>
+                      <span class="verdict-label">Keputusan Prediksi</span>
+                      <div class="verdict-status-wrap">
+                        <span class="verdict-icon" id="verdictBadgeIcon" aria-hidden="true">✓</span>
+                        <span class="verdict-status" id="verdictStatus">—</span>
+                      </div>
+                    </div>
+                    <div class="verdict-score-block">
+                      <span class="confidence-chip" id="verdictConfidenceChip">Sangat Yakin</span>
+                      <strong class="verdict-big-pct num-tabular" id="verdictPct">0,0%</strong>
+                    </div>
+                  </div>
+                  <p class="verdict-text" id="verdictSentence">—</p>
+                  <div class="bar-bg" aria-hidden="true">
+                    <div class="bar-fill" id="probBarFill"></div>
+                  </div>
+                  <div class="bar-legend num-tabular">
+                    <span>Tidak Direkomendasikan: <strong id="prob0Val">0,0%</strong></span>
+                    <span>Direkomendasikan: <strong id="prob1Val">0,0%</strong></span>
+                  </div>
+                </div>
+
+                <div class="msg-box warn" id="oovBanner" role="status" hidden>
+                  Kata-kata pada ulasan belum dikenali kosakata model. Sebutkan detail bahan, ukuran, jahitan, atau
+                  kenyamanan pakaian.
+                </div>
+
+                <div class="insight-section" id="aspectInsightsBox" hidden>
+                  <h3 class="insight-heading">Ringkasan Aspek Utama</h3>
+                  <ul class="aspect-list" id="aspectInsightsList"></ul>
+                </div>
+
+                <div class="review-hl-wrap">
+                  <div class="hl-title">
+                    <span>Kata Pendorong dalam Ulasan</span>
+                    <span class="hl-keys">
+                      <i class="dot pos" aria-hidden="true"></i> Positif
+                      <i class="dot neg" aria-hidden="true"></i> Keluhan
+                    </span>
+                  </div>
+                  <div class="review-hl-box">
+                    <div class="hl-title-line" id="highlightedTitleRow" hidden>
+                      <span class="hl-part-tag">Judul</span>
+                      <strong id="highlightedTitle"></strong>
+                    </div>
+                    <div id="highlightedReview"></div>
+                  </div>
+                </div>
+
+                <div class="style-advice-box" id="styleAdviceBox" hidden>
+                  <strong class="style-advice-head" id="styleAdviceTitle">Catatan Gaya &amp; Kurasi</strong>
+                  <p class="style-advice-text" id="styleAdviceText"></p>
+                </div>
+
+                <details class="tech-drawer">
+                  <summary>Detail Teknis Model (TF-IDF &amp; Log-Odds)</summary>
+                  <div class="tech-drawer-body">
+                    <div class="tech-stat-line num-tabular" id="techDiagLine"></div>
+                    <div class="translated-box" id="translatedPreviewBox" hidden>
+                      <span class="translated-label">Padanan Leksikon (ID → EN):</span>
+                      <code id="translatedPreviewText"></code>
+                    </div>
+                    <div class="contrib-box" id="featureContribBox" hidden>
+                      <div class="contrib-title">Kontribusi Kelompok Fitur (Log-Odds)</div>
+                      <div class="contrib-bars" id="featureContribGrid"></div>
+                    </div>
+                    <div class="drivers-box" id="driverListsBox" hidden>
+                      <div class="drivers-col">
+                        <span class="drivers-head pos">Fitur Positif Teratas</span>
+                        <ul class="drivers-list num-tabular" id="topPosDriversList"></ul>
+                      </div>
+                      <div class="drivers-col">
+                        <span class="drivers-head neg">Fitur Negatif Teratas</span>
+                        <ul class="drivers-list num-tabular" id="topNegDriversList"></ul>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <div class="saved-confirm" id="savedConfirm" hidden>
+                  <span>✓ Tersimpan otomatis ke Riwayat</span>
+                  <button type="button" class="btn-link" id="openHistoryFromResult">Buka Riwayat</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HALAMAN: RIWAYAT (USER) -->
+        <section class="page-section" id="page-history" hidden>
+          <div class="page-header page-header-ruled">
+            <div>
+              <h1 id="historyHeading">Riwayat Prediksi</h1>
+              <p>Telusuri, urutkan kolom, tinjau ulang, atau ekspor riwayat analisis akun Anda.</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn-secondary" id="refreshHistoryBtn">Muat Ulang</button>
+              <button type="button" class="btn-secondary" id="exportHistoryCsvBtn" hidden>Unduh CSV</button>
+              <button type="button" class="btn-outline-danger" id="clearHistoryBtn" hidden>Hapus Semua</button>
+            </div>
+          </div>
+
           <div class="card">
-            <div class="card-top">
-              <h2>Riwayat Prediksi Terbaru</h2>
-              <button type="button" class="btn-link" id="goHistoryBtn">Lihat Semua</button>
+            <search>
+              <form class="filter-bar filter-bar-history" id="historyFilterForm" onsubmit="return false;">
+                <div class="filter-field">
+                  <label for="historySearchInput" class="visually-hidden">Cari riwayat ulasan</label>
+                  <input id="historySearchInput" type="search" autocorrect="off" autocapitalize="none"
+                    spellcheck="false" placeholder="Cari kata ulasan atau pakaian..." />
+                </div>
+                <div class="filter-field">
+                  <label for="historyStatusFilter" class="visually-hidden">Filter status prediksi</label>
+                  <select id="historyStatusFilter">
+                    <option value="">Semua Status</option>
+                    <option value="1">Direkomendasikan</option>
+                    <option value="0">Tidak Direkomendasikan</option>
+                  </select>
+                </div>
+                <div class="filter-field">
+                  <label for="historyDeptFilter" class="visually-hidden">Filter kategori pakaian</label>
+                  <select id="historyDeptFilter">
+                    <option value="">Semua Kategori</option>
+                  </select>
+                </div>
+                <div class="filter-field mobile-sort-only">
+                  <label for="historyMobileSort" class="visually-hidden">Urutkan daftar</label>
+                  <select id="historyMobileSort">
+                    <option value="0:descending">Urutkan: Terbaru</option>
+                    <option value="0:ascending">Urutkan: Terlama</option>
+                    <option value="5:descending">Keyakinan Tertinggi</option>
+                    <option value="5:ascending">Keyakinan Terendah</option>
+                    <option value="1:ascending">Kategori A–Z</option>
+                  </select>
+                </div>
+              </form>
+            </search>
+
+            <div id="historyEmptyNone" class="empty-note">
+              Belum ada riwayat prediksi yang tersimpan. Silakan uji ulasan pada menu <strong>Cek Prediksi</strong>.
             </div>
-            <div id="dashRecentEmpty" class="empty-note">
-              Belum ada prediksi yang disimpan. Klik <strong>Mulai Cek Prediksi</strong> untuk mencoba.
+
+            <div id="historyEmptyFiltered" class="empty-note-box" hidden>
+              <span>Tidak ada riwayat yang cocok dengan kata kunci atau filter yang dipilih.</span>
+              <button type="button" class="btn-chip" id="resetHistoryFilterBtn">Reset Filter</button>
             </div>
-            <div class="table-wrap" id="dashRecentWrap" hidden>
-              <table class="data-table">
+
+            <div class="table-wrap responsive-table-wrap" id="historyTableWrap" tabindex="0" role="region"
+              aria-labelledby="historyHeading" hidden>
+              <table class="data-table sortable-table" id="historyTable">
+                <caption class="visually-hidden">Daftar riwayat prediksi akun Anda</caption>
                 <thead>
                   <tr>
-                    <th>Waktu</th>
-                    <th>Kategori</th>
-                    <th>Ulasan</th>
-                    <th>Hasil</th>
-                    <th>Keyakinan</th>
+                    <th scope="col" data-type="number">
+                      <button type="button" commandfor="historyTable" command="--sort" aria-description="Urutkan">
+                        Waktu <span class="sort-ind" aria-hidden="true"></span>
+                      </button>
+                    </th>
+                    <th scope="col" data-type="text">
+                      <button type="button" commandfor="historyTable" command="--sort" aria-description="Urutkan">
+                        Kategori <span class="sort-ind" aria-hidden="true"></span>
+                      </button>
+                    </th>
+                    <th scope="col">Ulasan</th>
+                    <th scope="col" data-type="number">
+                      <button type="button" commandfor="historyTable" command="--sort" aria-description="Urutkan">
+                        Usia <span class="sort-ind" aria-hidden="true"></span>
+                      </button>
+                    </th>
+                    <th scope="col" data-type="text">
+                      <button type="button" commandfor="historyTable" command="--sort" aria-description="Urutkan">
+                        Keputusan <span class="sort-ind" aria-hidden="true"></span>
+                      </button>
+                    </th>
+                    <th scope="col" data-type="number">
+                      <button type="button" commandfor="historyTable" command="--sort" aria-description="Urutkan">
+                        Keyakinan <span class="sort-ind" aria-hidden="true"></span>
+                      </button>
+                    </th>
+                    <th scope="col">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="dashRecentBody"></tbody>
+                <tbody id="historyTableBody"></tbody>
               </table>
             </div>
-          </div>
 
-          <div class="card">
-            <div class="card-top">
-              <h2>Proporsi Prediksi Anda</h2>
-            </div>
-            <div id="dashChartEmpty" class="empty-note">
-              Grafik akan muncul setelah Anda memiliki minimal 1 riwayat prediksi.
-            </div>
-            <div class="chart-box chart-box-sm" id="dashChartWrap" hidden>
-              <canvas id="dashHistoryChart"></canvas>
+            <div id="historySortStatus" class="visually-hidden" role="status"></div>
+
+            <div class="pager-row table-foot-row" id="historyMoreRow" hidden>
+              <span class="muted-counter num-tabular" id="historyCountSummary"></span>
+              <button type="button" class="btn-chip" id="loadMoreHistoryBtn" hidden>Muat Lebih Banyak</button>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- HALAMAN: CEK PREDIKSI -->
-      <section class="page-section" id="page-predict" hidden>
-        <div class="page-header">
-          <div>
-            <h1>Cek Prediksi Ulasan</h1>
-            <p>Isi detail produk dan ulasan pelanggan untuk memprediksi apakah produk direkomendasikan.</p>
+        <!-- HALAMAN: DATA & EVALUASI (ADMIN) -->
+        <section class="page-section" id="page-data" hidden>
+          <div class="page-header page-header-ruled">
+            <div>
+              <h1>Data &amp; Evaluasi Model</h1>
+              <p>Metrik pengujian pada 3.933 data uji, simulasi sandbox, dan eksplorasi 19.662 ulasan dataset.</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn-primary" id="openAdminSimBtn">Simulator Model</button>
+              <button type="button" class="btn-secondary" id="printEvalBtn">Cetak / PDF</button>
+            </div>
           </div>
-        </div>
 
-        <div class="predict-grid">
-          <!-- KIRI: FORM INPUT + VALIDASI -->
-          <form id="predictForm" class="card" novalidate>
-            <div class="form-row-2">
-              <div class="field">
-                <label for="departmentSelect">Kategori Pakaian</label>
-                <select id="departmentSelect"></select>
+          <div class="subtab-bar" role="tablist" aria-label="Bagian Data &amp; Evaluasi">
+            <button type="button" role="tab" class="subtab-btn" id="evalTabBtn" aria-selected="true"
+              data-subtab="eval">Evaluasi Model</button>
+            <button type="button" role="tab" class="subtab-btn" id="datasetTabBtn" aria-selected="false"
+              data-subtab="dataset">Eksplorasi Dataset (19.662)</button>
+          </div>
+
+          <div id="evalTabPanel" role="tabpanel" aria-labelledby="evalTabBtn">
+            <div class="kpi-grid kpi-grid-4">
+              <div class="card kpi-card">
+                <span class="kpi-label">Akurasi Uji</span>
+                <strong class="kpi-value num-tabular" id="evalAcc">—</strong>
+                <span class="kpi-sub">3.933 sampel uji (20%)</span>
               </div>
-              <div class="field">
-                <label for="classSelect">Jenis Pakaian</label>
-                <select id="classSelect"></select>
+              <div class="card kpi-card">
+                <span class="kpi-label">ROC-AUC</span>
+                <strong class="kpi-value num-tabular" id="evalAuc">—</strong>
+                <span class="kpi-sub">Pemisahan kurva ROC</span>
+              </div>
+              <div class="card kpi-card">
+                <span class="kpi-label">Macro F1-Score</span>
+                <strong class="kpi-value num-tabular" id="evalMacroF1">—</strong>
+                <span class="kpi-sub">Rata-rata F1 seimbang</span>
+              </div>
+              <div class="card kpi-card">
+                <span class="kpi-label">PR-AUC (Positif / Negatif)</span>
+                <strong class="kpi-value num-tabular" id="evalPrAuc">—</strong>
+                <span class="kpi-sub" id="evalPrAucSub">Evaluasi data timpang</span>
               </div>
             </div>
 
-            <div class="form-row-3">
-              <div class="field">
-                <label for="divisionSelect">Ukuran</label>
-                <select id="divisionSelect"></select>
+            <div class="eval-two">
+              <div class="card">
+                <h2 class="sub-h">Confusion Matrix (Data Uji)</h2>
+                <div id="confusionMatrixBox"></div>
               </div>
-              <div class="field">
-                <label for="ageInput">Usia Pembeli (15–100)</label>
-                <input id="ageInput" type="number" min="15" max="100" value="28" required />
-                <span class="field-err" id="errAge" hidden></span>
-              </div>
-              <div class="field">
-                <label for="feedbackInput">Vote Helpful (0–500)</label>
-                <input id="feedbackInput" type="number" min="0" max="500" value="2" required />
-                <span class="field-err" id="errFeedback" hidden></span>
+              <div class="card">
+                <h2 class="sub-h" id="evalPerClassHeading">Metrik Klasifikasi per Kelas</h2>
+                <div class="table-wrap responsive-table-wrap table-compact" tabindex="0" role="region"
+                  aria-labelledby="evalPerClassHeading">
+                  <table class="data-table">
+                    <caption class="visually-hidden">Metrik Precision, Recall, F1, dan Support per kelas</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Kelas</th>
+                        <th scope="col">Precision</th>
+                        <th scope="col">Recall</th>
+                        <th scope="col">F1-Score</th>
+                        <th scope="col">Support</th>
+                      </tr>
+                    </thead>
+                    <tbody id="evalPerClassBody"></tbody>
+                  </table>
+                </div>
+                <div class="pipeline-mini-list" id="evalPipelineSpecs"></div>
               </div>
             </div>
 
-            <div class="field">
-              <label for="titleInput">Judul Ulasan <span class="opt">(opsional)</span></label>
-              <input id="titleInput" type="text" maxlength="200" placeholder="Contoh: Bahan adem dan nyaman dipakai" />
-            </div>
-
-            <div class="field">
-              <div class="label-split">
-                <label for="reviewInput">Isi Ulasan Produk</label>
-                <span class="muted-counter" id="reviewCounter">0 kata</span>
+            <div class="eval-two">
+              <div class="card">
+                <h2 class="sub-h">Rasio Rekomendasi per Kategori</h2>
+                <div id="deptBreakdownBox"></div>
               </div>
-              <textarea id="reviewInput" rows="5" maxlength="4000"
-                placeholder="Tulis ulasan pelanggan (Bahasa Indonesia atau Inggris)..."></textarea>
-              <span class="field-err" id="errReview" hidden></span>
+              <div class="card">
+                <h2 class="sub-h">Segmentasi Usia Pelanggan</h2>
+                <div id="ageBreakdownBox"></div>
+              </div>
             </div>
 
-            <div class="msg-box error" id="formError" hidden></div>
+            <div class="eval-two">
+              <div class="card">
+                <h2 class="sub-h">Proporsi Kelas Dataset</h2>
+                <div class="chart-box chart-box-sm">
+                  <canvas id="classRatioChart" aria-label="Proporsi kelas dataset"></canvas>
+                </div>
+              </div>
+              <div class="card">
+                <h2 class="sub-h">Bobot Kata Positif vs Negatif Teratas</h2>
+                <div class="chart-box">
+                  <canvas id="topFeaturesChart" aria-label="Grafik top bobot kata model"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
 
-            <button type="submit" class="btn-primary btn-block" id="predictBtn">
-              <span class="btn-label">Prediksi Sekarang</span>
-            </button>
-          </form>
+          <div id="datasetTabPanel" role="tabpanel" aria-labelledby="datasetTabBtn" hidden>
+            <div class="card">
+              <div class="card-top">
+                <div>
+                  <h2>Telusuri &amp; Uji Silang Ulasan Dataset</h2>
+                  <span class="muted-counter num-tabular" id="datasetCountInfo">Memuat…</span>
+                </div>
+                <button type="button" class="btn-secondary btn-sm" id="adminRandomSampleBtn">Uji 1 Sampel Acak</button>
+              </div>
 
-          <!-- KANAN: HASIL PREDIKSI -->
-          <div class="card result-card">
-            <div id="resultEmpty" class="result-placeholder">
-              <h3>Hasil akan muncul di sini</h3>
-              <p>Lengkapi form di sebelah kiri lalu tekan <strong>Prediksi Sekarang</strong>.</p>
+              <search>
+                <form class="filter-bar filter-bar-dataset" onsubmit="return false;">
+                  <div class="filter-field">
+                    <label for="filterDivision" class="visually-hidden">Filter ukuran</label>
+                    <select id="filterDivision">
+                      <option value="">Semua Ukuran</option>
+                    </select>
+                  </div>
+                  <div class="filter-field">
+                    <label for="filterDepartment" class="visually-hidden">Filter kategori</label>
+                    <select id="filterDepartment">
+                      <option value="">Semua Kategori</option>
+                    </select>
+                  </div>
+                  <div class="filter-field">
+                    <label for="filterClass" class="visually-hidden">Filter jenis pakaian</label>
+                    <select id="filterClass">
+                      <option value="">Semua Jenis</option>
+                    </select>
+                  </div>
+                  <div class="filter-field">
+                    <label for="filterLabel" class="visually-hidden">Filter label asli</label>
+                    <select id="filterLabel">
+                      <option value="">Semua Label</option>
+                      <option value="1">Direkomendasikan</option>
+                      <option value="0">Tidak Direkomendasikan</option>
+                    </select>
+                  </div>
+                  <div class="filter-field filter-search-wide">
+                    <label for="filterSearch" class="visually-hidden">Cari ulasan bahasa Inggris</label>
+                    <input id="filterSearch" type="search" autocorrect="off" autocapitalize="none" spellcheck="false"
+                      placeholder="Cari kata ulasan Inggris (soft, dress)..." />
+                  </div>
+                </form>
+              </search>
+
+              <div class="sample-list" id="sampleGrid"></div>
+              <div class="pager-row">
+                <button type="button" class="btn-chip" id="prevPageBtn" disabled>Sebelumnya</button>
+                <span class="muted-counter num-tabular" id="pageIndicator">Hal 1</span>
+                <button type="button" class="btn-chip" id="nextPageBtn">Berikutnya</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HALAMAN: MONITOR & PENGGUNA (ADMIN) -->
+        <section class="page-section" id="page-admin-users" hidden>
+          <div class="page-header page-header-ruled">
+            <div>
+              <h1>Monitor &amp; Pengguna</h1>
+              <p>Kelola akun terdaftar, atur peran, reset kata sandi, dan audit riwayat prediksi sistem.</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn-primary" id="openCreateUserBtn">+ Tambah Akun</button>
+              <button type="button" class="btn-secondary" id="refreshAdminMonitorBtn">Muat Ulang</button>
+            </div>
+          </div>
+
+          <div class="subtab-bar" role="tablist" aria-label="Bagian Monitor &amp; Pengguna">
+            <button type="button" role="tab" class="subtab-btn" id="adminUsersTabBtn" aria-selected="true"
+              data-admin-tab="users">Manajemen Akun</button>
+            <button type="button" role="tab" class="subtab-btn" id="adminAuditTabBtn" aria-selected="false"
+              data-admin-tab="audit">Log Audit Prediksi</button>
+          </div>
+
+          <div id="adminUsersTabPanel" role="tabpanel" aria-labelledby="adminUsersTabBtn">
+            <div class="card">
+              <div class="card-top">
+                <h2 id="adminUsersHeading">Daftar Akun Terdaftar</h2>
+                <span class="muted-counter num-tabular" id="adminUsersCountInfo">Memuat…</span>
+              </div>
+              <div id="adminUsersEmpty" class="empty-note" hidden>Belum ada akun pengguna terdaftar.</div>
+              <div class="table-wrap responsive-table-wrap" id="adminUsersWrap" tabindex="0" role="region"
+                aria-labelledby="adminUsersHeading">
+                <table class="data-table">
+                  <caption class="visually-hidden">Daftar akun pengguna dan statistik prediksi</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Nama</th>
+                      <th scope="col">Username</th>
+                      <th scope="col">Peran</th>
+                      <th scope="col">Prediksi</th>
+                      <th scope="col">Aktif Terakhir</th>
+                      <th scope="col">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminUsersBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="adminAuditTabPanel" role="tabpanel" aria-labelledby="adminAuditTabBtn" hidden>
+            <div class="card">
+              <div class="card-top">
+                <div>
+                  <h2 id="adminPredHeading">Log Audit Prediksi Global</h2>
+                  <span class="muted-counter num-tabular" id="adminPredCountInfo">Memuat…</span>
+                </div>
+                <button type="button" class="btn-secondary btn-sm" id="exportAdminCsvBtn" hidden>Unduh Audit CSV</button>
+              </div>
+
+              <search>
+                <form class="filter-bar filter-bar-search-last" onsubmit="return false;">
+                  <div class="filter-field">
+                    <label for="adminPredUserFilter" class="visually-hidden">Filter pengguna</label>
+                    <select id="adminPredUserFilter">
+                      <option value="">Semua Pengguna</option>
+                    </select>
+                  </div>
+                  <div class="filter-field">
+                    <label for="adminPredStatusFilter" class="visually-hidden">Filter status prediksi</label>
+                    <select id="adminPredStatusFilter">
+                      <option value="">Semua Status</option>
+                      <option value="1">Direkomendasikan</option>
+                      <option value="0">Tidak Direkomendasikan</option>
+                    </select>
+                  </div>
+                  <div class="filter-field">
+                    <label for="adminPredSearch" class="visually-hidden">Cari log prediksi</label>
+                    <input id="adminPredSearch" type="search" autocorrect="off" autocapitalize="none" spellcheck="false"
+                      placeholder="Cari user, kategori, atau ulasan..." />
+                  </div>
+                </form>
+              </search>
+
+              <div id="adminPredEmpty" class="empty-note">Belum ada aktivitas prediksi dari pengguna.</div>
+              <div class="table-wrap responsive-table-wrap" id="adminPredWrap" tabindex="0" role="region"
+                aria-labelledby="adminPredHeading" hidden>
+                <table class="data-table">
+                  <caption class="visually-hidden">Log audit seluruh prediksi pengguna</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Waktu</th>
+                      <th scope="col">Pengguna</th>
+                      <th scope="col">Kategori</th>
+                      <th scope="col">Ulasan</th>
+                      <th scope="col">Keputusan</th>
+                      <th scope="col">Keyakinan</th>
+                      <th scope="col">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminPredBody"></tbody>
+                </table>
+              </div>
+
+              <div class="pager-row table-foot-row">
+                <button type="button" class="btn-chip" id="adminPredPrevBtn" disabled>Sebelumnya</button>
+                <span class="muted-counter num-tabular" id="adminPredPageIndicator">Hal 1</span>
+                <button type="button" class="btn-chip" id="adminPredNextBtn" disabled>Berikutnya</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- HALAMAN: TENTANG MODEL -->
+        <section class="page-section" id="page-about" hidden>
+          <div class="page-header page-header-ruled">
+            <div>
+              <h1>Tentang Model &amp; Arsitektur</h1>
+              <p>Rincian pipeline Machine Learning, pencegahan kebocoran data, dan spesifikasi model Veloura.</p>
+            </div>
+          </div>
+
+          <div class="eval-two">
+            <div class="card">
+              <h2 class="sub-h">Alur Pipeline (<code>ColumnTransformer</code>)</h2>
               <ol class="simple-steps">
-                <li>Sistem memvalidasi kelengkapan input</li>
-                <li>Model memproses teks ulasan &amp; profil produk</li>
-                <li>Hasil &amp; persentase keyakinan tersimpan ke Riwayat</li>
+                <li><strong>Fitur Numerik</strong> (<code>Age</code>, <code>Positive Feedback Count</code>):
+                  <code>SimpleImputer(median)</code> → <code>StandardScaler</code></li>
+                <li><strong>Fitur Kategorikal</strong> (<code>Division</code>, <code>Department</code>,
+                  <code>Class</code>): <code>SimpleImputer(Unknown)</code> → <code>OneHotEncoder</code></li>
+                <li><strong>Fitur Teks</strong> (<code>full_review</code>):
+                  <code>TfidfVectorizer(max_features=5000, ngram_range=(1,2))</code></li>
+                <li><strong>Classifier</strong>: <code>LogisticRegression(C=1.5, class_weight='balanced')</code></li>
               </ol>
             </div>
-
-            <div id="resultBody" hidden>
-              <div class="gt-tag" id="groundTruthBanner" hidden></div>
-
-              <div class="verdict-box" id="verdictBox">
-                <div class="verdict-label">Hasil Prediksi</div>
-                <div class="verdict-main">
-                  <span class="verdict-status" id="verdictStatus">—</span>
-                  <span class="verdict-pct" id="verdictPct">0%</span>
-                </div>
-                <p class="verdict-text" id="verdictSentence">—</p>
-                <div class="bar-bg">
-                  <div class="bar-fill" id="probBarFill"></div>
-                </div>
-                <div class="bar-legend">
-                  <span>Tidak: <strong id="prob0Val">0%</strong></span>
-                  <span>Direkomendasikan: <strong id="prob1Val">0%</strong></span>
-                </div>
-              </div>
-
-              <div class="msg-box warn" id="oovBanner" hidden>
-                Kata-kata pada ulasan belum dikenali kamus model. Gunakan kata yang lebih jelas tentang bahan, ukuran,
-                atau kenyamanan.
-              </div>
-
-              <div class="review-hl-wrap">
-                <div class="hl-title">
-                  <span>Kata yang memengaruhi hasil</span>
-                  <span class="hl-keys">
-                    <i class="dot pos"></i> Positif
-                    <i class="dot neg"></i> Keluhan
-                  </span>
-                </div>
-                <div class="review-hl-box" id="highlightedReview"></div>
-              </div>
-
-              <div class="contrib-box" id="featureContribBox" hidden>
-                <div class="contrib-title">Kontribusi Kelompok Fitur (Log-Odds)</div>
-                <div class="contrib-grid" id="featureContribGrid"></div>
-              </div>
-
-              <div class="style-advice-box" id="styleAdviceBox" hidden>
-                <div class="style-advice-head">
-                  <strong id="styleAdviceTitle">Rekomendasi Warna &amp; Style</strong>
-                </div>
-                <div class="swatch-row" id="styleSwatchRow"></div>
-                <p class="style-advice-text" id="styleAdviceText"></p>
-              </div>
-
-              <div class="saved-confirm" id="savedConfirm" hidden>
-                <span>✓ Tersimpan otomatis ke Riwayat</span>
-                <button type="button" class="btn-link" id="openHistoryFromResult">Lihat Riwayat</button>
+            <div class="card">
+              <h2 class="sub-h">Target &amp; Pencegahan Data Leakage</h2>
+              <p class="about-p">Model memprediksi kolom <code>Recommended IND</code> (<strong>1</strong> =
+                Direkomendasikan, <strong>0</strong> = Tidak Direkomendasikan) pada <strong class="num-tabular"
+                  id="aboutDatasetRows">19.662</strong> ulasan bersih.</p>
+              <p class="about-p">Kolom <code>Rating</code> dan <code>Clothing ID</code> dikecualikan dari fitur latih
+                agar tidak terjadi kebocoran informasi target (<em>data leakage</em>).</p>
+              <div class="about-metrics num-tabular">
+                <span>Model: <strong id="aboutModelType">LogisticRegression</strong></span>
+                <span>Kosakata TF-IDF: <strong id="aboutVocabSize">5.000</strong></span>
+                <span>Total Fitur: <strong id="aboutTotalFeatures">5.031</strong></span>
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <!-- HALAMAN: RIWAYAT -->
-      <section class="page-section" id="page-history" hidden>
-        <div class="page-header">
-          <div>
-            <h1>Riwayat Prediksi</h1>
-            <p>Daftar seluruh hasil prediksi yang tersimpan pada akun Anda.</p>
-          </div>
-          <div class="page-actions">
-            <button type="button" class="btn-secondary" id="exportHistoryCsvBtn" hidden>Unduh CSV</button>
-            <button type="button" class="btn-outline-danger" id="clearHistoryBtn" hidden>Hapus Semua</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="filter-bar" id="historyFilterBar">
-            <input id="historySearchInput" type="search" placeholder="Cari kata kunci ulasan atau kategori..." />
-            <select id="historyStatusFilter">
-              <option value="">Semua Status</option>
-              <option value="1">Direkomendasikan</option>
-              <option value="0">Tidak Direkomendasikan</option>
-            </select>
-          </div>
-          <div id="historyEmpty" class="empty-note">
-            Belum ada riwayat prediksi. Silakan lakukan prediksi pada menu <strong>Cek Prediksi</strong>.
-          </div>
-          <div class="table-wrap" id="historyTableWrap" hidden>
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Waktu</th>
-                  <th>Kategori</th>
-                  <th>Ulasan</th>
-                  <th>Usia / Vote</th>
-                  <th>Status</th>
-                  <th>Keyakinan</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="historyTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- HALAMAN: DATA & EVALUASI -->
-      <section class="page-section" id="page-data" hidden>
-        <div class="page-header">
-          <div>
-            <h1>Data &amp; Evaluasi Model</h1>
-            <p>Ringkasan pengujian model pada 3.933 data uji serta penelusuran dataset asli (19.662 baris).</p>
-          </div>
-          <button type="button" class="btn-secondary" id="printEvalBtn">Cetak / Simpan PDF</button>
-        </div>
-
-        <div class="eval-two">
-          <div class="card">
-            <h2 class="sub-h">Confusion Matrix (Data Uji)</h2>
-            <div id="confusionMatrixBox"></div>
-          </div>
-          <div class="card">
-            <h2 class="sub-h">Rasio Rekomendasi per Kategori</h2>
-            <div id="deptBreakdownBox"></div>
-          </div>
-        </div>
-
-        <div class="eval-two">
-          <div class="card">
-            <h2 class="sub-h">Proporsi Direkomendasikan vs Tidak</h2>
-            <div class="chart-box chart-box-sm">
-              <canvas id="classRatioChart"></canvas>
-            </div>
-          </div>
-          <div class="card">
-            <h2 class="sub-h">Top Kata Positif vs Negatif Model</h2>
-            <div class="chart-box">
-              <canvas id="topFeaturesChart"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 class="sub-h">Segmentasi Usia Pelanggan</h2>
-          <div id="ageBreakdownBox"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-top">
-            <h2>Telusuri Ulasan Asli Dataset</h2>
-            <span class="muted-counter" id="datasetCountInfo">Memuat…</span>
-          </div>
-          <div class="filter-bar">
-            <select id="filterDepartment">
-              <option value="">Semua Kategori</option>
-            </select>
-            <select id="filterLabel">
-              <option value="">Semua Label</option>
-              <option value="1">Direkomendasikan</option>
-              <option value="0">Tidak Direkomendasikan</option>
-            </select>
-            <input id="filterSearch" type="search"
-              placeholder="Cari kata bahasa Inggris (mis. dress, soft, small)..." />
-          </div>
-          <div class="sample-list" id="sampleGrid"></div>
-          <div class="pager-row">
-            <button type="button" class="btn-chip" id="prevPageBtn" disabled>Sebelumnya</button>
-            <span class="muted-counter" id="pageIndicator">Hal 1</span>
-            <button type="button" class="btn-chip" id="nextPageBtn">Berikutnya</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- HALAMAN: TENTANG MODEL -->
-      <section class="page-section" id="page-about" hidden>
-        <div class="page-header">
-          <div>
-            <h1>Tentang Model &amp; Arsitektur</h1>
-            <p>Ringkasan pipeline Machine Learning, fitur yang digunakan, dan metrik evaluasi model UlasMode.</p>
-          </div>
-        </div>
-
-        <div class="eval-two">
-          <div class="card">
-            <h2 class="sub-h">Alur Pipeline (`ColumnTransformer`)</h2>
-            <ol class="simple-steps">
-              <li><strong>Fitur Numerik</strong> (<code>Age</code>, <code>Positive Feedback Count</code>):
-                <code>SimpleImputer(median)</code> → <code>StandardScaler</code></li>
-              <li><strong>Fitur Kategorikal</strong> (<code>Division</code>, <code>Department</code>,
-                <code>Class</code>): <code>SimpleImputer(Unknown)</code> → <code>OneHotEncoder</code></li>
-              <li><strong>Fitur Teks</strong> (<code>full_review</code>):
-                <code>TfidfVectorizer(max_features=5000, ngram_range=(1,2))</code></li>
-              <li><strong>Classifier</strong>: <code>LogisticRegression(C=1.5, class_weight='balanced')</code></li>
-            </ol>
-          </div>
-          <div class="card">
-            <h2 class="sub-h">Target &amp; Pencegahan Data Leakage</h2>
-            <p class="about-p">Model memprediksi kolom <code>Recommended IND</code> (<strong>1</strong> =
-              Direkomendasikan, <strong>0</strong> = Tidak Direkomendasikan) pada 19.662 ulasan bersih.</p>
-            <p class="about-p">Kolom <code>Rating</code> dan <code>Clothing ID</code> dikecualikan dari fitur latih agar
-              tidak terjadi kebocoran data (<em>data leakage</em>).</p>
-            <div class="about-metrics">
-              <span>Akurasi Uji: <strong>88.99%</strong></span>
-              <span>ROC-AUC: <strong>0.9435</strong></span>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
   </div>
 
-  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <!-- DRAWER NAVIGASI MOBILE -->
+  <dialog class="nav-drawer" id="mobileNavDrawer" aria-label="Menu navigasi">
+    <div class="drawer-scroller">
+      <div class="drawer-sheet">
+        <div class="drawer-head">
+          <div class="sidebar-brand-row">
+            <svg class="brand-mark" width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="currentColor" />
+              <path d="M19 20L32 45L45 20" stroke="#FAF6F3" stroke-width="4.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path d="M44 17H50" stroke="#E5B9A8" stroke-width="3.2" stroke-linecap="round" />
+            </svg>
+            <span class="sidebar-brand">Veloura</span>
+          </div>
+          <button type="button" class="btn-icon-close" id="mobileDrawerCloseBtn" aria-label="Tutup menu"
+            autofocus>✕</button>
+        </div>
+
+        <nav class="side-nav" id="mobileSideNav" aria-label="Menu seluler"></nav>
+
+        <div class="sidebar-footer">
+          <button type="button" class="user-card user-card-btn" id="mobileOpenProfileBtn">
+            <div class="user-avatar" id="mobileAvatar" aria-hidden="true">U</div>
+            <div class="user-info">
+              <strong id="mobileUserName">Pengguna</strong>
+              <span id="mobileUserHandle">@user</span>
+            </div>
+            <span class="visually-hidden">Pengaturan Profil</span>
+            <span class="user-edit-hint" aria-hidden="true">Edit</span>
+          </button>
+          <div class="sidebar-footer-actions">
+            <button type="button" class="btn-secondary btn-sm" id="mobileGoLandingBtn">Beranda</button>
+            <button type="button" class="btn-logout btn-sm" id="mobileLogoutBtn">Keluar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL KONFIRMASI -->
+  <dialog class="modal-dialog" id="confirmDialog" closedby="any" aria-labelledby="confirmTitle">
+    <div class="modal-card">
+      <h1 id="confirmTitle" class="modal-title">Konfirmasi Tindakan</h1>
+      <p id="confirmMessage" class="modal-desc"></p>
+      <form method="dialog" class="modal-actions">
+        <button type="submit" value="cancel" class="btn-secondary" id="confirmCancelBtn" autofocus>Batal</button>
+        <button type="submit" value="confirm" class="btn-danger" id="confirmOkBtn">Ya, Lanjutkan</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL DETAIL RIWAYAT / AUDIT -->
+  <dialog class="modal-dialog modal-lg" id="detailDialog" closedby="any" aria-labelledby="detailTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h1 id="detailTitle" class="modal-title">Detail Prediksi Ulasan</h1>
+        <button type="button" class="btn-icon-close" id="detailCloseBtn" aria-label="Tutup detail" autofocus>✕</button>
+      </div>
+      <div id="detailBody" class="modal-body-stack"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="detailRerunBtn" hidden>Buka &amp; Uji Ulang</button>
+        <form method="dialog">
+          <button type="submit" value="close" class="btn-primary">Tutup</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL INSPEKSI SAMPEL DATASET ADMIN -->
+  <dialog class="modal-dialog modal-lg" id="adminSampleDialog" closedby="any" aria-labelledby="adminSampleTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h1 id="adminSampleTitle" class="modal-title">Uji Silang Sampel Dataset</h1>
+        <button type="button" class="btn-icon-close" id="adminSampleCloseBtn" aria-label="Tutup inspeksi"
+          autofocus>✕</button>
+      </div>
+      <div id="adminSampleBody" class="modal-body-stack"></div>
+      <form method="dialog" class="modal-actions">
+        <button type="submit" value="close" class="btn-primary">Selesai</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL SIMULATOR MODEL KHUSUS ADMIN -->
+  <dialog class="modal-dialog modal-lg" id="adminSimDialog" closedby="any" aria-labelledby="adminSimTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h1 id="adminSimTitle" class="modal-title">Simulator Model Admin (Tanpa Log)</h1>
+        <button type="button" class="btn-icon-close" id="adminSimCloseBtn" aria-label="Tutup simulator"
+          autofocus>✕</button>
+      </div>
+      <form id="adminSimForm" class="modal-body-stack" novalidate>
+        <div class="form-row-3">
+          <div class="field">
+            <label for="simDepartmentSelect">Kategori</label>
+            <select id="simDepartmentSelect"></select>
+          </div>
+          <div class="field">
+            <label for="simClassSelect">Jenis</label>
+            <select id="simClassSelect"></select>
+          </div>
+          <div class="field">
+            <label for="simDivisionSelect">Tipe Ukuran</label>
+            <select id="simDivisionSelect"></select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="simAgeInput">Usia (15–100)</label>
+            <input id="simAgeInput" type="number" min="15" max="100" value="30" required />
+          </div>
+          <div class="field">
+            <label for="simFeedbackInput">Vote Bermanfaat (0–500)</label>
+            <input id="simFeedbackInput" type="number" min="0" max="500" value="2" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="simReviewInput">Teks Ulasan (Indonesia / Inggris)</label>
+          <textarea id="simReviewInput" rows="3" maxlength="4000"
+            placeholder="Contoh: Bahannya adem, tidak panas, dan ukurannya pas di badan."></textarea>
+        </div>
+        <div class="msg-box error" id="adminSimError" role="alert" hidden></div>
+        <div id="adminSimResultBox" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="adminSimCancelBtn">Tutup</button>
+          <button type="submit" class="btn-primary" id="adminSimSubmitBtn">Jalankan Simulasi</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL PROFIL & UBAH PASSWORD (USER & ADMIN) -->
+  <dialog class="modal-dialog" id="profileDialog" closedby="any" aria-labelledby="profileDialogTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h1 id="profileDialogTitle" class="modal-title">Pengaturan Akun</h1>
+        <button type="button" class="btn-icon-close" id="profileCloseBtn" aria-label="Tutup pengaturan"
+          autofocus>✕</button>
+      </div>
+
+      <form id="profileNameForm" class="modal-body-stack" novalidate>
+        <div class="field">
+          <label for="profileFullNameInput">Nama Tampilan</label>
+          <input id="profileFullNameInput" type="text" minlength="2" maxlength="80" autocomplete="name" required />
+        </div>
+        <div class="msg-box error" id="profileNameError" role="alert" hidden></div>
+        <button type="submit" class="btn-primary btn-sm" id="saveProfileNameBtn">Simpan Nama</button>
+      </form>
+
+      <hr class="modal-divider" />
+
+      <form id="profilePwForm" class="modal-body-stack" novalidate>
+        <input id="profilePwUsernameMirror" type="text" autocomplete="username" class="visually-hidden"
+          aria-hidden="true" tabindex="-1" readonly />
+        <div class="field">
+          <label for="profileCurPw">Kata Sandi Saat Ini</label>
+          <input id="profileCurPw" type="password" autocomplete="current-password" required />
+        </div>
+        <div class="field">
+          <label for="profileNewPw">Kata Sandi Baru (min. 6 karakter)</label>
+          <input id="profileNewPw" type="password" minlength="6" autocomplete="new-password" required />
+        </div>
+        <div class="msg-box error" id="profilePwError" role="alert" hidden></div>
+        <button type="submit" class="btn-secondary btn-sm" id="saveProfilePwBtn">Perbarui Kata Sandi</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL TAMBAH AKUN (ADMIN) -->
+  <dialog class="modal-dialog" id="createUserDialog" closedby="any" aria-labelledby="createUserTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h1 id="createUserTitle" class="modal-title">Tambah Akun Baru</h1>
+        <button type="button" class="btn-icon-close" id="createUserCloseBtn" aria-label="Tutup" autofocus>✕</button>
+      </div>
+      <form id="createUserForm" class="modal-body-stack" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="newUserFullName">Nama Lengkap</label>
+          <input id="newUserFullName" type="text" minlength="2" maxlength="80" autocomplete="off" required />
+        </div>
+        <div class="field">
+          <label for="newUserUsername">Username</label>
+          <input id="newUserUsername" type="text" minlength="3" maxlength="40" pattern="^[a-zA-Z0-9_.-]+$"
+            autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" required />
+        </div>
+        <div class="field">
+          <label for="newUserPassword">Kata Sandi Awal</label>
+          <input id="newUserPassword" type="password" minlength="6" maxlength="128" autocomplete="new-password"
+            required />
+        </div>
+        <div class="field">
+          <label for="newUserRole">Peran Akun</label>
+          <select id="newUserRole">
+            <option value="user">Pengguna (user)</option>
+            <option value="admin">Administrator (admin)</option>
+          </select>
+        </div>
+        <div class="msg-box error" id="createUserError" role="alert" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="createUserCancelBtn">Batal</button>
+          <button type="submit" class="btn-primary" id="createUserSubmitBtn">Simpan Akun</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- MODAL RESET PASSWORD AKUN (ADMIN) -->
+  <dialog class="modal-dialog" id="resetPwDialog" closedby="any" aria-labelledby="resetPwTitle">
+    <div class="modal-card">
+      <div class="modal-head-bar">
+        <h1 id="resetPwTitle" class="modal-title">Reset Kata Sandi Akun</h1>
+        <button type="button" class="btn-icon-close" id="resetPwCloseBtn" aria-label="Tutup" autofocus>✕</button>
+      </div>
+      <form id="resetPwForm" class="modal-body-stack" novalidate>
+        <input id="resetPwUsernameMirror" type="text" autocomplete="username" class="visually-hidden" aria-hidden="true"
+          tabindex="-1" readonly />
+        <p class="modal-desc" id="resetPwDesc">Tetapkan kata sandi baru untuk pengguna.</p>
+        <div class="field">
+          <label for="resetPwInput">Kata Sandi Baru (min. 6 karakter)</label>
+          <input id="resetPwInput" type="password" minlength="6" maxlength="128" autocomplete="new-password" required />
+        </div>
+        <div class="msg-box error" id="resetPwError" role="alert" hidden></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="resetPwCancelBtn">Batal</button>
+          <button type="submit" class="btn-primary" id="resetPwSubmitBtn">Reset Kata Sandi</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="toastContainer" class="toast-container" role="region" aria-label="Notifikasi"></div>
+  <div id="liveAnnouncer" class="visually-hidden" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script type="module" src="/static/app.js"></script>

@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import (
     accuracy_score,
+    average_precision_score,
     classification_report,
     confusion_matrix,
     f1_score,
@@ -29,7 +30,7 @@ DATASET_PATH = BASE_DIR / "Womens Clothing E-Commerce Reviews_cleaned.csv"
 DIVISION_LABELS = {
     "General": "Ukuran Reguler",
     "General Petite": "Ukuran Petite",
-    "Initmates": "Khusus Pakaian Dalam",
+    "Initmates": "Koleksi Intimates",
 }
 
 DEPARTMENT_LABELS = {
@@ -165,6 +166,23 @@ ID_EN_LEXICON: list[tuple[str, str]] = sorted(
     [
         ("tidak direkomendasikan", "not recommend returning disappointed"),
         ("tidak recommended", "not recommend returning disappointed"),
+        ("tidak sesuai ekspektasi", "disappointed returning"),
+        ("tidak sesuai gambar", "disappointed returning"),
+        ("kurang memuaskan", "disappointing poor"),
+        ("sangat memuaskan", "amazing love great"),
+        ("tidak nerawang", "great soft comfortable"),
+        ("gak nerawang", "great soft comfortable"),
+        ("ga nerawang", "great soft comfortable"),
+        ("tidak menerawang", "great soft comfortable"),
+        ("gak menerawang", "great soft comfortable"),
+        ("ga menerawang", "great soft comfortable"),
+        ("jahitan rapih", "well made great quality"),
+        ("cepat rusak", "poor quality damaged"),
+        ("terlalu pendek", "too short small"),
+        ("terlalu panjang", "too long"),
+        ("kependekan", "too short"),
+        ("kepanjangan", "too long"),
+        ("kusam", "dull poor color"),
         ("tidak nyaman", "uncomfortable"),
         ("kurang nyaman", "uncomfortable"),
         ("gak nyaman", "uncomfortable"),
@@ -315,6 +333,51 @@ ID_EN_LEXICON: list[tuple[str, str]] = sorted(
         ("ga mengecewakan", "great love recommend"),
         ("gak mengecewakan", "great love recommend"),
         ("nggak mengecewakan", "great love recommend"),
+        ("tidak panas", "comfortable soft cool"),
+        ("gak panas", "comfortable soft cool"),
+        ("ga panas", "comfortable soft cool"),
+        ("nggak panas", "comfortable soft cool"),
+        ("anti gerah", "comfortable soft cool"),
+        ("anti panas", "comfortable soft cool"),
+        ("tidak gatal", "comfortable soft"),
+        ("gak gatal", "comfortable soft"),
+        ("ga gatal", "comfortable soft"),
+        ("nggak gatal", "comfortable soft"),
+        ("tidak tipis", "great quality soft fabric"),
+        ("gak tipis", "great quality soft fabric"),
+        ("ga tipis", "great quality soft fabric"),
+        ("tidak kekecilan", "fits perfectly true size"),
+        ("gak kekecilan", "fits perfectly true size"),
+        ("ga kekecilan", "fits perfectly true size"),
+        ("tidak kebesaran", "fits perfectly true size"),
+        ("gak kebesaran", "fits perfectly true size"),
+        ("ga kebesaran", "fits perfectly true size"),
+        ("tidak sempit", "comfortable fits well"),
+        ("gak sempit", "comfortable fits well"),
+        ("tidak terlalu kecil", "fits true size"),
+        ("tidak terlalu besar", "fits true size"),
+        ("tidak kasar", "soft comfortable"),
+        ("tidak kaku", "soft comfortable"),
+        ("tidak luntur", "great quality"),
+        ("tidak murahan", "great quality classy"),
+        ("tidak kecewa", "love happy recommend"),
+        ("gak kecewa", "love happy recommend"),
+        ("ga kecewa", "love happy recommend"),
+        ("sangat nyaman", "very comfortable love amazing"),
+        ("sangat bagus", "amazing great love"),
+        ("sangat lembut", "very soft comfortable"),
+        ("sangat pas", "fits perfectly true size"),
+        ("sangat cocok", "flattering fits perfectly"),
+        ("sangat cantik", "gorgeous beautiful love"),
+        ("sangat puas", "love happy amazing"),
+        ("sangat kecewa", "very disappointed horrible"),
+        ("kualitas sangat bagus", "great quality amazing love"),
+        ("bahan sangat lembut", "very soft comfortable fabric"),
+        ("jahitan rapi sekali", "well made great quality"),
+        ("nyaman sekali", "very comfortable love"),
+        ("bagus sekali", "amazing great love"),
+        ("cantik sekali", "gorgeous beautiful love"),
+        ("kecewa sekali", "very disappointed horrible"),
         ("tidak nyesel", "love happy recommend"),
         ("ga nyesel", "love happy recommend"),
         ("gak nyesel", "love happy recommend"),
@@ -355,6 +418,170 @@ ID_PATTERNS: list[tuple[re.Pattern[str], str, str]] = [
     (re.compile(rf"\b{re.escape(src)}\b", flags=re.IGNORECASE), src, dst)
     for src, dst in ID_EN_LEXICON
 ]
+
+
+NEUTRAL_TOPIC_WORDS = {
+    "ukuran",
+    "ukurannya",
+    "size",
+    "fabric",
+    "bahan",
+    "bahannya",
+    "kain",
+    "kainnya",
+    "warna",
+    "warnanya",
+    "gaun",
+    "dress",
+    "top",
+    "shirt",
+    "baju",
+    "atasan",
+    "blus",
+    "blusnya",
+    "blouse",
+    "kemeja",
+    "celana",
+    "pants",
+    "rok",
+    "skirt",
+    "jaket",
+    "jacket",
+    "sweter",
+    "sweater",
+    "potongannya",
+    "cut",
+    "fit",
+    "resleting",
+    "zipper",
+    "color",
+}
+
+
+def extract_aspect_insights(full_review: str, model_review: str) -> list[dict[str, str]]:
+    """Mengekstrak ringkasan aspek busana dalam Bahasa Indonesia dari ulasan."""
+    raw_low = full_review.lower()
+    en_low = model_review.lower()
+    combined = f"{raw_low} {en_low}"
+    insights: list[dict[str, str]] = []
+
+    # 1. Ukuran & Fit
+    if any(
+        k in combined
+        for k in ("runs small", "too tight", "kekecilan", "terlalu sempit", "too tight small", "gak muat")
+    ):
+        insights.append(
+            {
+                "aspect": "Ukuran & Potongan",
+                "sentiment": "neg",
+                "detail": "Terdeteksi keluhan ukuran terlalu sempit atau kekecilan",
+            }
+        )
+    elif any(
+        k in combined
+        for k in ("runs large", "runs huge", "too large", "baggy", "kebesaran", "terlalu longgar", "agak longgar")
+    ):
+        insights.append(
+            {
+                "aspect": "Ukuran & Potongan",
+                "sentiment": "neg",
+                "detail": "Potongan dinilai terlalu besar atau agak longgar di badan",
+            }
+        )
+    elif any(
+        k in combined
+        for k in ("flattering", "fits perfectly", "true size", "true to size", "pas di badan", "sangat pas")
+    ):
+        insights.append(
+            {
+                "aspect": "Ukuran & Potongan",
+                "sentiment": "pos",
+                "detail": "Ukuran dan potongan dinilai pas serta proporsional di badan",
+            }
+        )
+
+    # 2. Bahan & Kenyamanan
+    if any(
+        k in combined
+        for k in ("thin sheer", "sheer", "itchy", "scratchy", "stiff", "tipis", "menerawang", "nerawang", "gatal", "kasar", "kaku")
+    ) and not any(k in raw_low for k in ("tidak tipis", "gak tipis", "tidak menerawang", "tidak nerawang", "tidak gatal")):
+        insights.append(
+            {
+                "aspect": "Bahan & Tekstur",
+                "sentiment": "neg",
+                "detail": "Keluhan karakter kain (tipis, menerawang, atau terasa panas/kasar)",
+            }
+        )
+    elif any(
+        k in combined
+        for k in ("uncomfortable", "hot fabric", "gerah", "tidak nyaman", "kurang nyaman")
+    ) and not any(k in raw_low for k in ("tidak panas", "gak panas", "anti panas", "anti gerah")):
+        insights.append(
+            {
+                "aspect": "Kenyamanan",
+                "sentiment": "neg",
+                "detail": "Kenyamanan pemakaian dinilai kurang (terasa gerah atau tidak nyaman)",
+            }
+        )
+    elif any(
+        k in combined
+        for k in ("comfortable", "soft fabric", "soft", "adem", "lembut", "nyaman")
+    ):
+        insights.append(
+            {
+                "aspect": "Bahan & Kenyamanan",
+                "sentiment": "pos",
+                "detail": "Material terasa lembut, adem, dan nyaman saat dikenakan",
+            }
+        )
+
+    # 3. Kualitas & Jahitan
+    if any(k in combined for k in ("poor quality", "cheap", "poorly made", "damaged", "ripped", "defective", "kualitas kurang", "murahan", "jahitan jelek", "rusak", "sobek")):
+        insights.append(
+            {
+                "aspect": "Kualitas & Jahitan",
+                "sentiment": "neg",
+                "detail": "Terdapat catatan pada mutu bahan, kerapian jahitan, atau cacat produk",
+            }
+        )
+    elif any(k in combined for k in ("well made", "great quality", "jahitan rapi", "kualitas bagus")):
+        insights.append(
+            {
+                "aspect": "Kualitas & Jahitan",
+                "sentiment": "pos",
+                "detail": "Kualitas bahan dan kerapian jahitan dinilai baik",
+            }
+        )
+
+    # 4. Estetika & Warna
+    if any(k in combined for k in ("gorgeous", "beautiful", "compliments", "stylish", "cantik", "elegan", "dipuji", "muji")):
+        insights.append(
+            {
+                "aspect": "Model & Warna",
+                "sentiment": "pos",
+                "detail": "Desain dan tampilan visual mendapat respons positif",
+            }
+        )
+
+    # 5. Niat Retur / Kepuasan Akhir
+    if any(k in combined for k in ("returning", "return", "returned", "kembalikan", "retur", "kapok", "menyesal", "disappointed")):
+        insights.append(
+            {
+                "aspect": "Sinyal Keputusan",
+                "sentiment": "neg",
+                "detail": "Mengandung sinyal kekecewaan atau rencana pengembalian barang",
+            }
+        )
+    elif any(k in combined for k in ("recommend", "love", "perfect", "worth", "direkomendasikan", "puas", "suka banget")):
+        insights.append(
+            {
+                "aspect": "Sinyal Keputusan",
+                "sentiment": "pos",
+                "detail": "Ekspresi kepuasan kuat yang mendorong rekomendasi pembelian",
+            }
+        )
+
+    return insights[:4]
 
 
 def translate_indonesian_fashion_review(
@@ -508,7 +735,7 @@ class FashionMLService:
         prob_rec = float(proba[1])
 
         explanation = self._explain_single(
-            input_df, model_review, translated_from_id, id_pairs
+            input_df, full_review, model_review, translated_from_id, id_pairs
         )
         confidence = max(prob_not_rec, prob_rec)
         if confidence >= 0.85:
@@ -539,6 +766,7 @@ class FashionMLService:
     def _explain_single(
         self,
         input_df: pd.DataFrame,
+        raw_full_review: str,
         model_review: str,
         translated_from_id: bool,
         id_pairs: list[tuple[str, str]],
@@ -612,19 +840,25 @@ class FashionMLService:
         highlight_terms: list[dict[str, Any]] = []
         if translated_from_id:
             for src_phrase, en_replacement in id_pairs:
+                if src_phrase.lower() in NEUTRAL_TOPIC_WORDS:
+                    continue
                 tokens = en_replacement.lower().split()
                 score = sum(en_term_contrib.get(tok, 0.0) for tok in tokens)
                 # Cek bigram juga jika ada
                 for a, b in zip(tokens, tokens[1:]):
                     score += en_term_contrib.get(f"{a} {b}", 0.0)
-                if abs(score) >= 0.05:
+                if abs(score) >= 0.16:
                     highlight_terms.append(
                         {"term": src_phrase, "contribution": round(score, 4)}
                     )
-        # Tambahkan kata Inggris langsung yang cocok pada teks
+        # Tambahkan kata Inggris langsung yang cocok pada teks (lewati kata topik netral yang lemah)
         for w in positive_words + negative_words:
-            if abs(w["contribution"]) >= 0.05:
+            term_low = w["term"].lower()
+            threshold = 0.55 if term_low in NEUTRAL_TOPIC_WORDS else 0.16
+            if abs(w["contribution"]) >= threshold:
                 highlight_terms.append(w)
+
+        aspect_insights = extract_aspect_insights(raw_full_review, model_review)
 
         reconstructed_prob = 1.0 / (1.0 + math.exp(-total_logit))
 
@@ -642,6 +876,7 @@ class FashionMLService:
                 "positive_words": positive_words[:8],
                 "negative_words": negative_words[:8],
                 "highlight_terms": highlight_terms,
+                "aspect_insights": aspect_insights,
                 "text_net_contribution": round(text_net, 4),
                 "category_net_contribution": round(category_net, 4),
                 "numeric_net_contribution": round(numeric_net, 4),
@@ -752,6 +987,12 @@ class FashionMLService:
             "metrics": {
                 "accuracy": round(float(accuracy_score(y_test, y_pred)), 4),
                 "roc_auc": round(float(roc_auc_score(y_test, y_prob)), 4),
+                "pr_auc_positive": round(
+                    float(average_precision_score(y_test, y_prob)), 4
+                ),
+                "pr_auc_negative": round(
+                    float(average_precision_score(1 - y_test, 1.0 - y_prob)), 4
+                ),
                 "macro_f1": round(float(f1_score(y_test, y_pred, average="macro")), 4),
                 "weighted_f1": round(
                     float(f1_score(y_test, y_pred, average="weighted")), 4
@@ -825,6 +1066,7 @@ class FashionMLService:
         *,
         division: str | None = None,
         department: str | None = None,
+        class_name: str | None = None,
         recommended: int | None = None,
         search: str | None = None,
         limit: int = 12,
@@ -836,6 +1078,8 @@ class FashionMLService:
             subset = subset[subset["Division Name"] == division]
         if department:
             subset = subset[subset["Department Name"] == department]
+        if class_name:
+            subset = subset[subset["Class Name"] == class_name]
         if recommended in (0, 1):
             subset = subset[subset["Recommended IND"] == recommended]
         if search and search.strip():
@@ -875,10 +1119,18 @@ class FashionMLService:
             "items": items,
         }
 
-    def get_random_sample(self, recommended: int | None = None) -> dict[str, Any]:
+    def get_random_sample(
+        self, recommended: int | None = None, department: str | None = None
+    ) -> dict[str, Any]:
         subset = self.df
+        if department:
+            filtered = subset[subset["Department Name"] == department]
+            if len(filtered) > 0:
+                subset = filtered
         if recommended in (0, 1):
-            subset = subset[subset["Recommended IND"] == recommended]
+            filtered = subset[subset["Recommended IND"] == recommended]
+            if len(filtered) > 0:
+                subset = filtered
         row = subset.sample(n=1).iloc[0]
         return {
             "clothing_id": int(row["Clothing ID"]),
