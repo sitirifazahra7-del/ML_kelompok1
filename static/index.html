@@ -190,6 +190,7 @@
           <strong id="sidebarUserName">Pengguna</strong>
           <span id="sidebarUserHandle">@user</span>
         </div>
+        <button type="button" class="btn-secondary" id="goLandingBtn">Halaman Utama</button>
         <button type="button" class="btn-logout" id="logoutBtn">Keluar</button>
       </div>
     </aside>
@@ -289,28 +290,6 @@
             <div class="chart-box chart-box-sm" id="dashChartWrap" hidden>
               <canvas id="dashHistoryChart"></canvas>
             </div>
-          </div>
-        </div>
-
-        <div class="card batch-card">
-          <div class="card-top">
-            <div>
-              <h2>Prediksi Massal (Upload CSV)</h2>
-              <p class="batch-sub">Unggah file CSV berisi banyak ulasan sekaligus untuk diprediksi secara otomatis.</p>
-            </div>
-            <button type="button" class="btn-chip" id="batchTemplateBtn">Unduh Template CSV</button>
-          </div>
-          <div class="batch-controls">
-            <input type="file" id="batchCsvInput" accept=".csv" />
-            <button type="button" class="btn-primary" id="batchRunBtn">Proses CSV</button>
-          </div>
-          <div id="batchSummary" class="batch-summary" hidden>
-            <div class="batch-stats">
-              <span>Total Diproses: <strong id="batchTotalCount">0</strong></span>
-              <span>Direkomendasikan: <strong id="batchPosCount">0</strong></span>
-              <span>Tidak Direkomendasikan: <strong id="batchNegCount">0</strong></span>
-            </div>
-            <button type="button" class="btn-secondary" id="batchDownloadBtn">Unduh Hasil CSV</button>
           </div>
         </div>
       </section>

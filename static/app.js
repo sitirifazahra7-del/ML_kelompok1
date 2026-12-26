@@ -41,6 +41,7 @@ const els = {
   navHistoryCount: document.getElementById("navHistoryCount"),
   sidebarUserName: document.getElementById("sidebarUserName"),
   sidebarUserHandle: document.getElementById("sidebarUserHandle"),
+  goLandingBtn: document.getElementById("goLandingBtn"),
   logoutBtn: document.getElementById("logoutBtn"),
   sidebar: document.querySelector(".sidebar"),
   mobileMenuBtn: document.getElementById("mobileMenuBtn"),
@@ -143,9 +144,6 @@ function escapeHtml(text) {
 }
 
 function formatTime(iso) {
-  if (els.printEvalBtn) {
-    els.printEvalBtn.addEventListener("click", () => window.print());
-  }
 
   try {
     return new Date(iso).toLocaleString("id-ID", {
@@ -640,10 +638,6 @@ async function runPrediction(saveToDb = true) {
   els.predictBtn.disabled = true;
   els.predictBtn.querySelector(".btn-label").textContent = "Memproses…";
 
-  if (els.printEvalBtn) {
-    els.printEvalBtn.addEventListener("click", () => window.print());
-  }
-
   try {
     const resp = await fetch("/api/predict", {
       method: "POST",
@@ -673,9 +667,6 @@ async function runPrediction(saveToDb = true) {
 
 async function loadRandomSample() {
   els.fillRandomBtn.disabled = true;
-  if (els.printEvalBtn) {
-    els.printEvalBtn.addEventListener("click", () => window.print());
-  }
 
   try {
     const resp = await fetch("/api/dataset/random");
@@ -933,9 +924,6 @@ async function handleLogin(e) {
   }
 
   els.loginSubmitBtn.disabled = true;
-  if (els.printEvalBtn) {
-    els.printEvalBtn.addEventListener("click", () => window.print());
-  }
 
   try {
     const resp = await fetch("/api/auth/login", {
@@ -970,9 +958,6 @@ async function handleRegister(e) {
   }
 
   els.registerSubmitBtn.disabled = true;
-  if (els.printEvalBtn) {
-    els.printEvalBtn.addEventListener("click", () => window.print());
-  }
 
   try {
     const resp = await fetch("/api/auth/register", {
@@ -1019,6 +1004,9 @@ async function init() {
   els.loginForm.addEventListener("submit", handleLogin);
   els.registerForm.addEventListener("submit", handleRegister);
   els.logoutBtn.addEventListener("click", handleLogout);
+  if (els.goLandingBtn) {
+    els.goLandingBtn.addEventListener("click", showLandingScreen);
+  }
 
   document.querySelectorAll(".demo-fill-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1217,11 +1205,7 @@ async function init() {
           review_text: r.review_text || "",
           save_history: false,
         };
-        if (els.printEvalBtn) {
-    els.printEvalBtn.addEventListener("click", () => window.print());
-  }
-
-  try {
+        try {
           const resp = await fetch("/api/predict", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
